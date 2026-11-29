@@ -4482,6 +4482,54 @@ syncAllFavorites=function(){
   },400+i*500);
  });
 };
+
+/* ==================== CORRECTIF VER 8.2 : FONDS DE CARTE ESRI HD (ZERO CLE API / ZERO 403) ==================== */
+updateTileOverlay=function(){
+ var layer=$id("tileMapLayer");if(!layer)return;
+ if(!isMapMode()){
+  layer.classList.remove("active");
+  layer.classList.remove("tilt-3d");
+  clearPois();updateGeoTargetPin();
+  var ac0=state.activeCity;
+  if(typeof updateOpsTelemetry==="function")updateOpsTelemetry(ac0?ac0.lon:gLon,ac0?ac0.lat:gLat);
+  return;
+ }
+ layer.classList.add("active");
+ var zReq=Math.min(20,Math.max(5,Math.round(mapZoom)));
+ var zTile=Math.min(19,zReq),overScale=(zReq>19)?2:1,n=Math.pow(2,zTile);
+ var xt=((gLon+180)/360)*n,latR=Math.max(-84,Math.min(84,gLat))*D2R;
+ var yt=(1-Math.log(Math.tan(latR)+1/Math.cos(latR))/Math.PI)/2*n;
+ var tx0=Math.floor(xt),ty0=Math.floor(yt),ox=(xt-tx0)*256,oy=(yt-ty0)*256;
+ var w=layer.clientWidth||500,h=layer.clientHeight||320,cx=w/2,cy=h/2;
+ var rx=Math.ceil(cx/256)+1,ry=Math.ceil(cy/256)+1;
+ var modeLbl=["Plan Esri HD","Satellite + Noms","Cyber Sombre HD"][state.tileMode||0];
+ var imgs="";
+ for(var dx=-rx;dx<=rx;dx++){for(var dy=-ry;dy<=ry;dy++){
+  var tx=((tx0+dx)%n+n)%n,ty=ty0+dy;if(ty<0||ty>=n)continue;
+  var lx=Math.round(cx+dx*256-ox),ly=Math.round(cy+dy*256-oy);
+  var uStreet="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/"+zTile+"/"+ty+"/"+tx;
+  var uSat="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/"+zTile+"/"+ty+"/"+tx;
+  var uTopo="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/"+zTile+"/"+ty+"/"+tx;
+  var url=(state.tileMode===1)?uSat:uStreet;
+  var flt=(state.tileMode===2)?";filter:invert(1) hue-rotate(185deg) brightness(.85) contrast(1.1)":"";
+  imgs+='<img src="'+url+'" style="left:'+lx+'px;top:'+ly+'px;width:256px;height:256px'+flt+'" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\''+uTopo+'\'}else{this.style.display=\'none\'}">';
+  if(state.tileMode===1){
+   var uLbl="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/"+zTile+"/"+ty+"/"+tx;
+   imgs+='<img src="'+uLbl+'" style="left:'+lx+'px;top:'+ly+'px;width:256px;height:256px;opacity:.92" onerror="this.style.display=\'none\'">';
+  }
+ }}
+ layer.innerHTML=
+  '<div id="tileMapInner" style="transform:scale('+overScale+')">'+imgs+'</div>'+
+  '<div class="t-zoom-badge">'+modeLbl+' \u00b7 Z'+zReq+'/20</div>';
+ layer.classList.toggle("tilt-3d",!!state.tilt3D&&zReq>=12);
+ if(state.tilt3D&&zReq>=12)schedulePoiFetch();else clearPois();
+ updateGeoTargetPin();
+ if(typeof updateOpsTelemetry==="function")updateOpsTelemetry(gLon,gLat);
+ if(realViewOpen){
+  var fr=$id("realViewFrame");
+  if(fr)fr.src=buildRealViewUrl(gLat,gLon,realViewMode);
+ }
+};
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);

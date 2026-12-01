@@ -444,6 +444,13 @@ body.theme-ops-secret :is(.mb,.t-btn,.it-btn,.gc-btn,.w-tag){background:linear-g
 #tileMapLayer.active{opacity:1!important;pointer-events:auto!important}
 #tileMapInner{position:absolute!important;inset:0!important;z-index:1!important;transform-origin:50% 50%;pointer-events:none;transition:transform .25s ease-out}
 #tileMapLayer img{position:absolute!important;display:block!important;max-width:none!important;opacity:1!important;visibility:visible!important;pointer-events:none!important;user-select:none!important;-webkit-user-drag:none!important}
+
+/* === VER 9.2 ULTRA-EARTH : CURSEUR REALISTE + WEBGL LAYER === */
+.cursor-radar{cursor:grab!important}
+.cursor-lock{cursor:pointer!important}
+.cursor-drag{cursor:grabbing!important}
+#globeWebGL{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;pointer-events:none!important;display:block!important}
+#globeCanvas{position:relative!important;z-index:2!important;background:transparent!important}
 </style>
 </head>
 <body data-title-style="0">
@@ -3111,6 +3118,198 @@ fetchCleanJson=function(u,ms){
 setTimeout(function(){
  if(currentDossier&&!currentDossier.liveOk&&state.activeCity){loadFullCityIntel(state.activeCity,true);syncAllFavorites()}
 },3800);
+
+/* === VER 9.2 ULTRA-EARTH : WEBGL NASA 4K + NUAGES LIVE + 30 GLOBES ULTRA-HD === */
+(function(){
+ if(typeof GLOBE_THEMES_30!=="undefined"&&GLOBE_THEMES_30.length>=30){
+  GLOBE_THEMES_30[0]={n:"1. Terre R\u00e9aliste Ultra-HD (NASA Live)",bg1:"#041c3c",bg2:"#0a3d7a",bg3:"#2e7d4f",c1:"#56ccf2",c2:"#ffd38a",c3:"#a8e6cf",c4:"#38ef7d",fx:"real",m:0};
+  GLOBE_THEMES_30[1]={n:"2. Terre Plein Jour 4K (NASA Sat)",bg1:"#062954",bg2:"#0c4f99",bg3:"#328a56",c1:"#67d7ff",c2:"#fff3c4",c3:"#a8e6cf",c4:"#38ef7d",fx:"day",m:1};
+  GLOBE_THEMES_30[2]={n:"3. Nuit Orbitale ISS (Black Marble)",bg1:"#02050d",bg2:"#071024",bg3:"#111c33",c1:"#38bdf8",c2:"#ffd166",c3:"#f59e0b",c4:"#ffd38a",fx:"night",m:2};
+  GLOBE_THEMES_30[3]={n:"4. Satellite M\u00e9t\u00e9o IR (Nuages Live)",bg1:"#060b14",bg2:"#0d1b2a",bg3:"#1b3a4b",c1:"#72efdd",c2:"#ffbe0b",c3:"#ff595e",c4:"#80ffdb",fx:"ir",m:3};
+  for(var gi=4;gi<30;gi++){
+   var t=GLOBE_THEMES_30[gi];
+   t.m=t.fx==="radar"?4:t.fx==="holo"?5:t.fx==="aurora"?6:t.fx==="night"?2:t.fx==="ir"?3:t.fx==="auto"?8:7;
+   if(gi===7)t.m=9;if(gi===8)t.m=10;if(gi===16)t.m=11;if(gi===17)t.m=12;
+  }
+ }
+ var hb=document.querySelector("#wingGlobe .w-head div");
+ if(hb&&!$id("btnTrueEarth")){
+  var te=document.createElement("span");te.id="btnTrueEarth";te.className="w-tag cyan";
+  te.textContent="\uD83C\uDF0E Vraie Terre";
+  te.title="Basculer entre Terre R\u00e9aliste NASA Live (Jour/Nuit) et Plein Jour 4K";
+  te.onclick=function(){selectGlobeTheme((state.globeThemeIdx===0)?1:0)};
+  var ref=$id("btnGlobeThemes");hb.insertBefore(te,ref?ref.nextSibling:hb.firstChild);
+ }
+ var vp=document.querySelector(".globe-viewport");
+ if(vp&&!$id("globeWebGL")){var glc=document.createElement("canvas");glc.id="globeWebGL";vp.insertBefore(glc,vp.firstChild)}
+})();
+
+var _GL={ok:false,gl:null,prog:null,cv:null,loc:{},tex:{},ready:{day:0,night:0,topo:0,water:0,cloud:0},liveCloudTex:null,liveCloudTs:0};
+function _hex3(h){h=String(h||"#38c8ff").replace("#","");if(h.length===3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];var n=parseInt(h,16)||0x38c8ff;return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]}
+
+function _initUltraGlobeGL(){
+ var cv=$id("globeWebGL");if(!cv)return false;
+ var gl=cv.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false});if(!gl)return false;
+ var vs="attribute vec2 aPos;void main(){gl_Position=vec4(aPos,0.0,1.0);}";
+ var fs=[
+  "precision highp float;",
+  "uniform vec2 uRes;",
+  "uniform float uRad,uLon,uLat,uTime,uMode,uHasDay,uHasNight,uHasTopo,uHasWater,uHasCloud,uHasLiveC;",
+  "uniform vec3 uSun,uC1,uC2,uBg1,uBg3;",
+  "uniform sampler2D tDay,tNight,tTopo,tWater,tCloud,tLiveC;",
+  "const float PI=3.14159265359;",
+  "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+  "float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}",
+  "float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<5;i++){v+=a*vn(p);p=p*2.03+vec2(17.1,31.7);a*=0.5;}return v;}",
+  "void main(){",
+  " vec2 p=vec2(gl_FragCoord.x-uRes.x*0.5,gl_FragCoord.y-uRes.y*0.5);",
+  " float d=length(p)/max(uRad,1.0);",
+  " if(d>1.16){gl_FragColor=vec4(0.0);return;}",
+  " if(d>1.0){float hl=pow(clamp(1.0-(d-1.0)/0.16,0.0,1.0),2.6);vec3 at=(uMode<2.5)?vec3(0.22,0.62,1.0):uC1;gl_FragColor=vec4(at*hl*0.95,hl*0.62);return;}",
+  " float nx=p.x/uRad,ny=p.y/uRad,nz=sqrt(max(0.0,1.0-nx*nx-ny*ny));",
+  " float cl0=cos(uLat),sl0=sin(uLat),cln=cos(uLon),sln=sin(uLon);",
+  " float lat=asin(clamp(nz*sl0+ny*cl0,-1.0,1.0));",
+  " float lon=uLon+atan(nx,nz*cl0-ny*sl0);",
+  " float u=fract((lon+PI)/(2.0*PI)),v=clamp(0.5-lat/PI,0.002,0.998);",
+  " vec2 uv=vec2(u,v);",
+  " vec3 N3=normalize(vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon)));",
+  " float topo=uHasTopo>0.5?texture2D(tTopo,uv).r:fbm(vec2(lon*2.5,lat*2.5));",
+  " float tDx=uHasTopo>0.5?(texture2D(tTopo,vec2(fract(u+0.0018),v)).r-topo):0.0;",
+  " float tDy=uHasTopo>0.5?(texture2D(tTopo,vec2(u,clamp(v+0.0018,0.002,0.998))).r-topo):0.0;",
+  " vec3 viewN=normalize(vec3(nx-tDx*2.4,ny+tDy*2.4,nz));",
+  " float ndl=dot(N3,uSun);",
+  " float dayF=(uMode>0.5&&uMode<1.5)?1.0:(uMode>1.5&&uMode<2.5)?0.06:smoothstep(-0.18,0.22,ndl);",
+  " vec3 dayCol=uHasDay>0.5?texture2D(tDay,uv).rgb:mix(vec3(0.04,0.20,0.45),vec3(0.18,0.45,0.22),smoothstep(0.46,0.56,topo));",
+  " dayCol=pow(dayCol,vec3(0.92))*1.14;",
+  " vec3 nightCol=uHasNight>0.5?pow(texture2D(tNight,uv).rgb,vec3(0.88))*1.45:vec3(0.01,0.02,0.05);",
+  " float waterM=uHasWater>0.5?texture2D(tWater,uv).r:(1.0-smoothstep(0.45,0.52,topo));",
+  " float sx1=uSun.x*cln-uSun.z*sln,sz1=uSun.x*sln+uSun.z*cln;",
+  " vec3 sunV=normalize(vec3(sx1,uSun.y*cl0-sz1*sl0,uSun.y*sl0+sz1*cl0));",
+  " float bumpL=clamp(0.76+0.42*dot(viewN,normalize(vec3(0.32,0.24,0.92))),0.55,1.3);",
+  " float spec=pow(max(dot(viewN,normalize(sunV+vec3(0.,0.,1.))),0.0),36.0)*waterM*dayF*0.56;",
+  " vec3 surf=dayCol*bumpL+vec3(0.84,0.94,1.0)*spec;",
+  " vec2 cUv=vec2(fract(u+uTime*0.0012),v);",
+  " vec4 cTex=texture2D(tCloud,cUv);",
+  " float cBase=uHasCloud>0.5?(cTex.r*cTex.a):smoothstep(0.45,0.75,fbm(vec2(lon*3.2+uTime*0.012,lat*3.6)+vec2(fbm(vec2(lon*1.8,lat*2.0))*1.4)));",
+  " float liveM=uHasLiveC>0.5?mix(0.45,1.35,texture2D(tLiveC,uv).r):1.0;",
+  " float clouds=clamp(cBase*liveM,0.0,0.95);",
+  " float cSh=uHasCloud>0.5?(texture2D(tCloud,vec2(fract(cUv.x-0.004),clamp(v+0.003,0.002,0.998))).r*0.24):0.0;",
+  " surf*=(1.0-cSh*dayF);",
+  " vec3 earth=(uMode>0.5&&uMode<1.5)?surf*(0.84+0.18*nz):mix(nightCol+dayCol*vec3(0.04,0.06,0.12),surf*(0.24+0.76*clamp(ndl*1.35+0.35,0.0,1.0)),dayF);",
+  " float lum=dot(dayCol,vec3(0.299,0.587,0.114));",
+  " vec3 col=earth;",
+  " if(uMode<2.5){vec3 cCol=mix(vec3(0.08,0.11,0.19),vec3(0.98,0.99,1.0),dayF);col=mix(earth,cCol,clouds*(uMode>1.5&&uMode<2.5?0.20:0.76));}",
+  " else if(uMode<3.5){vec3 irC=clouds>0.62?vec3(1.0,0.32,0.34):clouds>0.36?vec3(1.0,0.76,0.12):vec3(0.35,0.94,0.85);col=mix(dayCol*vec3(0.35,0.55,0.78),irC,clamp(clouds*1.25,0.0,0.92));}",
+  " else if(uMode<4.5){float ang=atan(ny,nx);float sw=smoothstep(0.55,0.0,mod(ang-uTime*1.3+6.2832,6.2832));col=mix(uBg1,uC1,clamp((1.0-waterM)*0.52+topo*0.55+sw*0.24,0.0,1.0))*bumpL+nightCol*uC2*0.45;}",
+  " else if(uMode<5.5){float sl=0.86+0.14*sin(gl_FragCoord.y*1.6);col=mix(uBg1,uC1,clamp((1.0-waterM)*0.5+topo*0.6+clouds*0.25,0.0,1.0))*sl*bumpL;}",
+  " else if(uMode<6.5){float aur=smoothstep(0.66,0.82,abs(lat)/(PI*0.5))*smoothstep(0.3,0.8,fbm(vec2(lon*4.0+uTime*0.3,lat*6.0)));col=mix(uBg1,mix(uBg3,uC1,topo+0.25),clamp((1.0-waterM)*0.65+0.25,0.0,1.0))*bumpL+mix(uC1,uC2,0.5)*aur*0.75+vec3(0.9,0.97,1.0)*clouds*0.32;}",
+  " else if(uMode>8.5&&uMode<9.5){col=mix(vec3(0.84,0.92,0.99),vec3(0.58,0.68,0.76),1.0-waterM)*bumpL;col=mix(col,vec3(1.0),clouds*0.42);}",
+  " else if(uMode>9.5&&uMode<10.5){col=mix(vec3(0.07,0.08,0.09),vec3(0.22,0.24,0.27),1.0-waterM)*bumpL+nightCol*vec3(1.0,0.82,0.42)*0.95;}",
+  " else if(uMode>10.5&&uMode<11.5){col=mix(vec3(0.28,0.09,0.05),vec3(0.82,0.38,0.20),clamp(topo*1.35+lum*0.3,0.0,1.0))*bumpL;}",
+  " else if(uMode>11.5){col=vec3(0.22+topo*0.62+lum*0.18)*bumpL;}",
+  " else{col=mix(uBg1,mix(uBg3,uC1,clamp(topo*1.1+0.15,0.0,1.0)),1.0-waterM*0.72)*bumpL+uC2*spec*0.6+vec3(0.95)*clouds*0.26;}",
+  " float fres=pow(1.0-nz,3.1);vec3 atm=(uMode<2.5)?vec3(0.32,0.72,1.0):uC1;",
+  " col=col*(0.42+0.58*pow(nz,0.32))+atm*fres*(uMode>8.5&&uMode<9.5?0.22:0.78);",
+  " gl_FragColor=vec4(col,smoothstep(1.0,0.988,d));",
+  "}"
+ ].join("\n");
+
+ function comp(t,s){var sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return gl.getShaderParameter(sh,gl.COMPILE_STATUS)?sh:null}
+ var s1=comp(gl.VERTEX_SHADER,vs),s2=comp(gl.FRAGMENT_SHADER,fs);if(!s1||!s2)return false;
+ var prog=gl.createProgram();gl.attachShader(prog,s1);gl.attachShader(prog,s2);gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return false;
+ gl.useProgram(prog);
+ var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ var ap=gl.getAttribLocation(prog,"aPos");gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+ ["uRes","uRad","uLon","uLat","uTime","uMode","uHasDay","uHasNight","uHasTopo","uHasWater","uHasCloud","uHasLiveC","uSun","uC1","uC2","uBg1","uBg3","tDay","tNight","tTopo","tWater","tCloud","tLiveC"].forEach(function(k){_GL.loc[k]=gl.getUniformLocation(prog,k)});
+ _GL.gl=gl;_GL.prog=prog;_GL.cv=cv;_GL.ok=true;
+
+ function mkT(u){
+  var t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([12,48,108,255]));return t;
+ }
+ function ldT(k,u,urls){
+  var t=mkT(u);_GL.tex[k]=t;
+  (function go(i){
+   if(i>=urls.length)return;var im=new Image();im.crossOrigin="anonymous";
+   im.onload=function(){gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);_GL.ready[k]=1};
+   im.onerror=function(){go(i+1)};im.src=urls[i];
+  })(0);
+ }
+ var cdn="https://cdn.jsdelivr.net/npm/three-globe@2.31.1/example/img/",unk="https://unpkg.com/three-globe/example/img/";
+ ldT("day",0,[cdn+"earth-blue-marble.jpg",unk+"earth-blue-marble.jpg"]);
+ ldT("night",1,[cdn+"earth-night.jpg",unk+"earth-night.jpg"]);
+ ldT("topo",2,[cdn+"earth-topology.png",unk+"earth-topology.png"]);
+ ldT("water",3,[cdn+"earth-water.png",unk+"earth-water.png"]);
+ ldT("cloud",4,["https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/earth_clouds_1024.png","https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_clouds_1024.png"]);
+ _GL.liveCloudTex=mkT(5);return true;
+}
+
+function _syncLiveCloudTex(){
+ if(!_GL.ok||!_liveClouds.length||_cloudsFetchedAt===_GL.liveCloudTs)return;
+ var gl=_GL.gl,w=8,h=6,d=new Uint8Array(w*h*4),lats=[58,38,14,-8,-30,-55],lons=[-160,-115,-70,-25,15,60,105,150];
+ for(var r=0;r<h;r++){for(var c=0;c<w;c++){
+  var val=65;for(var k=0;k<_liveClouds.length;k++){if(Math.abs(_liveClouds[k].lat-lats[r])<5&&Math.abs(_liveClouds[k].lon-lons[c])<5){val=Math.round(Math.min(255,_liveClouds[k].c*255));break}}
+  var i=(r*w+c)*4;d[i]=val;d[i+1]=val;d[i+2]=val;d[i+3]=255;
+ }}
+ gl.activeTexture(gl.TEXTURE5);gl.bindTexture(gl.TEXTURE_2D,_GL.liveCloudTex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,d);_GL.liveCloudTs=_cloudsFetchedAt;
+}
+
+function _renderUltraGlobeGL(gt){
+ if(!_GL.ok&&!_initUltraGlobeGL())return false;
+ _syncLiveCloudTex();
+ var gl=_GL.gl,cv=_GL.cv,L=_GL.loc,dpr=Math.min(devicePixelRatio||1,2);
+ var pw=Math.max(1,Math.round((gW||cv.clientWidth||400)*dpr)),ph=Math.max(1,Math.round((gH||cv.clientHeight||300)*dpr));
+ if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}
+ gl.viewport(0,0,pw,ph);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(_GL.prog);
+ var sun=getRealSunPos(),sLa=sun.lat*D2R,sLo=sun.lon*D2R;
+ var pal=gt||getPal(),c1=_hex3(pal.c1),c2=_hex3(pal.c2),b1=_hex3(pal.bg1),b3=_hex3(pal.bg3);
+ gl.uniform2f(L.uRes,pw,ph);gl.uniform1f(L.uRad,Math.max(10,gBaseR*gZoom*dpr));
+ gl.uniform1f(L.uLon,gLon*D2R);gl.uniform1f(L.uLat,gLat*D2R);
+ gl.uniform1f(L.uTime,(Date.now()%86400000)/1000);gl.uniform1f(L.uMode,gt&&gt.m!==undefined?gt.m:0);
+ gl.uniform1f(L.uHasDay,_GL.ready.day);gl.uniform1f(L.uHasNight,_GL.ready.night);
+ gl.uniform1f(L.uHasTopo,_GL.ready.topo);gl.uniform1f(L.uHasWater,_GL.ready.water);
+ gl.uniform1f(L.uHasCloud,_GL.ready.cloud);gl.uniform1f(L.uHasLiveC,_GL.liveCloudTs>0?1:0);
+ gl.uniform3f(L.uSun,Math.cos(sLa)*Math.sin(sLo),Math.sin(sLa),Math.cos(sLa)*Math.cos(sLo));
+ gl.uniform3f(L.uC1,c1[0],c1[1],c1[2]);gl.uniform3f(L.uC2,c2[0],c2[1],c2[2]);
+ gl.uniform3f(L.uBg1,b1[0],b1[1],b1[2]);gl.uniform3f(L.uBg3,b3[0],b3[1],b3[2]);
+ gl.uniform1i(L.tDay,0);gl.uniform1i(L.tNight,1);gl.uniform1i(L.tTopo,2);
+ gl.uniform1i(L.tWater,3);gl.uniform1i(L.tCloud,4);gl.uniform1i(L.tLiveC,5);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return true;
+}
+
+var _glPatch=false,_glBypass=false,_glSkip=false;
+function _patchGlobeCtx(){
+ if(_glPatch||!gCtx)return;_glPatch=true;
+ var oBP=gCtx.beginPath,oArc=gCtx.arc,oLT=gCtx.lineTo,oF=gCtx.fill,oFR=gCtx.fillRect,oFT=gCtx.fillText;
+ gCtx.beginPath=function(){_glSkip=false;return oBP.apply(this,arguments)};
+ gCtx.arc=function(x,y,r){if(_glBypass&&r>16)_glSkip=true;return oArc.apply(this,arguments)};
+ gCtx.lineTo=function(){if(_glBypass)_glSkip=true;return oLT.apply(this,arguments)};
+ gCtx.fill=function(){if(_glBypass&&_glSkip)return;return oF.apply(this,arguments)};
+ gCtx.fillRect=function(x,y,w,h){if(_glBypass&&w>110&&h>110)return;return oFR.apply(this,arguments)};
+ gCtx.fillText=function(){
+  if(_glBypass){this.save();this.shadowColor="rgba(0,0,0,0.88)";this.shadowBlur=4;var r=oFT.apply(this,arguments);this.restore();return r}
+  return oFT.apply(this,arguments);
+ };
+}
+
+drawGlobe3D=function(dt){
+ var glc=$id("globeWebGL");
+ if(isMapMode()||realViewOpen){if(glc)glc.style.visibility="hidden";return}
+ if(_searchActive&&dt<0.04)return;
+ _patchGlobeCtx();
+ var gt=getActiveGlobeTheme()||GLOBE_THEMES_30[0];
+ var glOk=_renderUltraGlobeGL(gt);
+ if(glc)glc.style.visibility=glOk?"visible":"hidden";
+ _globeThemeOverride=gt;_glBypass=glOk;
+ try{_baseDrawGlobe(dt)}finally{_glBypass=false;_globeThemeOverride=null}
+};
+
+setTimeout(function(){_initUltraGlobeGL();fetchLiveCloudGrid()},250);
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);

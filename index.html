@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 25.1 LUXE GRAND GLOBE + CADRANS & METEO 8J/2H</title>
+<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 25.3 COMPACT EMOJIS + 100 MERVEILLES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@500;700;800;900&family=Oxanium:wght@600;700;800&family=Quantico:wght@700&family=Rajdhani:wght@600;700&family=Russo+One&family=Saira:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
@@ -1418,6 +1418,95 @@ body.theme-light .v25-wx-2h-cell .tp{color:#0f172a!important}
 body.theme-light .v251-wday{background:#f1f5f9!important;color:#0f172a!important;border-color:#cbd5e1!important}
 body.theme-light .v251-wday .dn{color:#0f172a!important}
 body.theme-light .v251-wx-temp .big{color:#0f172a!important}
+
+/* === VER 25.2 COMPACT NOTION + RECHERCHE SOLO + BARRE EMOJIS 1 LIGNE + MASQUER BOUTONS === */
+.v251-left-col .globe-viewport,
+.globe-viewport{
+ min-height:425px!important;
+ height:clamp(425px,calc(100vh - 178px),530px)!important;
+}
+body.v252-btns-hidden .v251-left-col .globe-viewport,
+body.v252-btns-hidden .globe-viewport{
+ height:clamp(465px,calc(100vh - 134px),575px)!important;
+}
+
+.globe-search-bar{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:4px!important;
+ padding:4.5px 7px!important;
+}
+.v252-search-row{
+ display:flex!important;
+ align-items:center!important;
+ gap:4.5px!important;
+ width:100%!important;
+ flex-wrap:nowrap!important;
+}
+.v252-search-row input{
+ flex:1 1 auto!important;
+ min-width:120px!important;
+ max-width:none!important;
+ padding:4.5px 9px!important;
+ font-size:10.5px!important;
+}
+.v252-emoji-row{
+ display:flex!important;
+ align-items:center!important;
+ flex-wrap:wrap!important;
+ gap:3.5px!important;
+ width:100%!important;
+ transition:opacity .18s;
+}
+body.v252-btns-hidden .v252-emoji-row{display:none!important}
+.globe-search-bar .v18-srow-break{display:none!important}
+
+.v252-emoji-row .mb.v252-ico-mode{
+ padding:3px 6.5px!important;
+ min-width:30px!important;
+ height:26px!important;
+ display:inline-flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ font-size:13.5px!important;
+ line-height:1!important;
+ border-radius:7px!important;
+ letter-spacing:0!important;
+ position:relative!important;
+ transition:transform .12s,box-shadow .14s!important;
+}
+.v252-emoji-row .mb.v252-ico-mode:hover{
+ transform:translateY(-1.5px) scale(1.12)!important;
+ z-index:40!important;
+ box-shadow:0 4px 14px rgba(56,189,248,.48)!important;
+}
+.v252-ctrl-btn{
+ flex:none!important;
+ cursor:pointer!important;
+ padding:4px 8px!important;
+ border-radius:7px!important;
+ font:800 9.5px system-ui,-apple-system,"Segoe UI",sans-serif!important;
+ border:1.2px solid rgba(56,189,248,.52)!important;
+ background:rgba(14,165,233,.2)!important;
+ color:#e0f2fe!important;
+ white-space:nowrap!important;
+ transition:.12s!important;
+}
+.v252-ctrl-btn:hover{background:#38bdf8!important;color:#031226!important}
+.v252-ctrl-btn.active{background:linear-gradient(135deg,#fbbf24,#f97316)!important;color:#031226!important;border-color:#fff!important}
+
+.v251-right-col{gap:4.5px!important;padding:6px 8px!important}
+.v251-compact-clocks{padding:4px 6px!important}
+.v251-compact-clocks [class*="time"],
+.v251-compact-clocks [class*="digit"],
+.v251-compact-clocks .clk-val{font-size:clamp(17px,1.55vw,22px)!important}
+.v251-right-col .wx-day-row,
+.v251-right-col .v251-wday{padding:3px 6px!important;font-size:9.1px!important}
+.v251-right-col .wx-hr-card,
+.v251-right-col .v25-wx-2h-cell{padding:3px 2px!important}
+.v251-right-col .wx-hr-grid,
+.v251-right-col .v25-wx-2h-grid{gap:3px!important}
 </style>
 </head>
 <body data-title-style="0">
@@ -20466,6 +20555,232 @@ function v251FixLayout(){
 setTimeout(v251FixLayout,120);
 setTimeout(v251FixLayout,1150);
 setTimeout(v251FixLayout,2400);
+
+/* === VER 25.2 COMPACT NOTION + RECHERCHE SOLO + BARRE EMOJIS 1 LIGNE + MASQUER BOUTONS === */
+var _v252={hidden:false,emojiMode:true};
+
+var _V252_EMOJI_MAP=[
+ {test:function(id,t){return id==="btnV24Travel"||t.indexOf("voyage")>-1},em:"\u2708\ufe0f",tip:"Voyages Monde 24K (50 lieux + Parcours 3D + S\u00e9curit\u00e9)"},
+ {test:function(id,t){return id==="btnV25Prox"||t.indexOf("proximit")>-1},em:"\ud83d\udc8a",tip:"Proximit\u00e9 & Services (Pharmacies, Sant\u00e9, Boulangeries, Commerces)"},
+ {test:function(id,t){return t.indexOf("agence")>-1||t.indexOf("hq")>-1},em:"\ud83d\udef0\ufe0f",tip:"Agence HQ (6 P\u00f4les Strat\u00e9giques)"},
+ {test:function(id,t){return t.indexOf("omniverse")>-1},em:"\ud83c\udf0c",tip:"Omniverse 24K (Galaxie 150, Vivant, Agences, Martiaux, Org/Tech)"},
+ {test:function(id,t){return id==="btnV22Fauna"||t.indexOf("faune")>-1},em:"\ud83e\udd81",tip:"Faune & Dinos (332 Fiches \u00c9lite + Badges Zero-Load + GBIF 1,6M)"},
+ {test:function(id,t){return t.indexOf("q-ops")>-1||t.indexOf("qops")>-1},em:"\ud83c\udfaf",tip:"Q-OPS \u2014 Op\u00e9rations & Cibles"},
+ {test:function(id,t){return t.indexOf("cosmos")>-1},em:"\ud83e\ude90",tip:"Cosmos 3D \u2014 Univers & Plan\u00e8tes"},
+ {test:function(id,t){return t.indexOf("terre live")>-1},em:"\ud83c\udf0d",tip:"Terre Live \u2014 Temps R\u00e9el & Satellites"},
+ {test:function(id,t){return t.indexOf("histoire")>-1},em:"\ud83d\udcdc",tip:"Histoire & Civilisations"},
+ {test:function(id,t){return t.indexOf("cyber")>-1},em:"\u26a1",tip:"Flux Cyber \u2014 Menaces & Attaques Live"},
+ {test:function(id,t){return t.indexOf("myst")>-1},em:"\u2753\ud83d\udc7b",tip:"Myst\u00e8res du Monde (255 \u00c9nigmes)"},
+ {test:function(id,t){return t.indexOf("pays")>-1},em:"\ud83d\uddfa\ufe0f",tip:"195 Pays du Monde"},
+ {test:function(id,t){return t.indexOf("merveille")>-1},em:"\ud83c\udfc6",tip:"Merveilles du Monde (42 Sites)"},
+ {test:function(id,t){return t.indexOf("siret")>-1||t.indexOf("lieux")>-1},em:"\ud83c\udfe2",tip:"Lieux, Commerces & SIRET"},
+ {test:function(id,t){return t.indexOf("milspec")>-1},em:"\ud83c\udf96\ufe0f",tip:"MilSpec \u2014 Bases & D\u00e9fense"},
+ {test:function(id,t){return id==="btnV25Relief"||t.indexOf("relief")>-1},em:"\ud83c\udfd4\ufe0f",tip:"Relief 3D (Inclinaison + Ombrage Topo + Maisons 3D)"},
+ {test:function(id,t){return id==="btnV25Sharp"||t.indexOf("hd+")>-1},em:"\u2728",tip:"Nettet\u00e9 & Contraste HD+ ON/OFF"},
+ {test:function(id,t){return t.indexOf("cibler")>-1},em:"\ud83c\udfaf",tip:"Cibler une position sur la carte"},
+ {test:function(id,t){return t.indexOf("itin")>-1},em:"\ud83e\udded",tip:"Calculer un itin\u00e9raire"}
+];
+
+function _v252MatchBtn(btn){
+ var id=btn.id||"";
+ var orig=btn.getAttribute("data-v252-orig")||btn.textContent||"";
+ var t=(typeof normStr==="function")?normStr(orig):orig.toLowerCase();
+ for(var i=0;i<_V252_EMOJI_MAP.length;i++){
+  if(_V252_EMOJI_MAP[i].test(id,t))return _V252_EMOJI_MAP[i];
+ }
+ return null;
+}
+
+function v252ApplyButtonStyle(){
+ var row=$id("v252EmojiRow");if(!row)return;
+ var btns=row.querySelectorAll("button.mb");
+ btns.forEach(function(b){
+  if(!b.hasAttribute("data-v252-orig"))b.setAttribute("data-v252-orig",(b.textContent||"").trim());
+  var m=_v252MatchBtn(b);
+  if(_v252.emojiMode&&m){
+   b.textContent=m.em;
+   b.title=m.tip;
+   b.classList.add("v252-ico-mode");
+  }else{
+   b.textContent=b.getAttribute("data-v252-orig");
+   b.classList.remove("v252-ico-mode");
+  }
+ });
+ var ab=$id("btnV252ModeTxt");
+ if(ab){
+  ab.textContent=_v252.emojiMode?"Aa":"\ud83d\ude00";
+  ab.title=_v252.emojiMode?"Afficher temporairement les noms des boutons":"Revenir aux boutons Emojis compacts";
+ }
+}
+
+function v252ToggleButtons(force){
+ playBeep(680,1180);
+ _v252.hidden=(force!==undefined)?!!force:!_v252.hidden;
+ document.body.classList.toggle("v252-btns-hidden",_v252.hidden);
+ var bt=$id("btnV252Hide");
+ if(bt){
+  bt.classList.toggle("active",_v252.hidden);
+  bt.textContent=_v252.hidden?"\ud83d\udc41\ufe0f Boutons":"\ud83d\ude48 Masquer";
+  bt.title=_v252.hidden?"R\u00e9afficher tous les boutons Emojis":"Masquer tous les boutons pour agrandir le Globe";
+ }
+ if(typeof rs==="function"){setTimeout(function(){try{rs();if(typeof updateTierUI==="function")updateTierUI()}catch(e){}},60)}
+ toast(_v252.hidden?"\ud83d\ude48 Barre de boutons masqu\u00e9e \u2014 Globe agrandi !":"\ud83d\udc41\ufe0f Barre d'ic\u00f4nes affich\u00e9e !");
+}
+
+function v252ToggleEmojiMode(){
+ playBeep(660,1140);
+ _v252.emojiMode=!_v252.emojiMode;
+ v252ApplyButtonStyle();
+ if(typeof rs==="function"){setTimeout(function(){try{rs()}catch(e){}},50)}
+ toast(_v252.emojiMode?"\ud83d\ude00 Mode Emojis compacts (1 ligne) activ\u00e9 !":"\ud83d\udd24 Mode noms complets activ\u00e9 !");
+}
+
+function v252BuildCompactHeader(){
+ var sbar=document.querySelector(".globe-search-bar");if(!sbar)return;
+ var sRow=$id("v252SearchRow"),eRow=$id("v252EmojiRow");
+ if(!sRow){
+  sRow=document.createElement("div");sRow.id="v252SearchRow";sRow.className="v252-search-row";
+  eRow=document.createElement("div");eRow.id="v252EmojiRow";eRow.className="v252-emoji-row";
+  var kids=Array.prototype.slice.call(sbar.children);
+  sbar.appendChild(sRow);
+  sbar.appendChild(eRow);
+  kids.forEach(function(el){
+   if(el.classList&&el.classList.contains("v18-srow-break"))return;
+   var tag=el.tagName,txt=(el.textContent||"").trim().toLowerCase();
+   if(tag==="INPUT"||el.querySelector("input")||txt==="go"){
+    sRow.appendChild(el);
+   }else{
+    eRow.appendChild(el);
+   }
+  });
+ }else{
+  Array.prototype.slice.call(sbar.children).forEach(function(el){
+   if(el===sRow||el===eRow||(el.classList&&el.classList.contains("v18-srow-break")))return;
+   eRow.appendChild(el);
+  });
+ }
+
+ if(!$id("btnV252Hide")){
+  var bh=document.createElement("button");bh.id="btnV252Hide";bh.className="v252-ctrl-btn";
+  bh.textContent="\ud83d\ude48 Masquer";bh.title="Masquer / R\u00e9afficher tous les boutons";
+  bh.onclick=function(e){e.stopPropagation();v252ToggleButtons()};
+  sRow.appendChild(bh);
+ }
+ if(!$id("btnV252ModeTxt")){
+  var bm=document.createElement("button");bm.id="btnV252ModeTxt";bm.className="v252-ctrl-btn";
+  bm.textContent="Aa";bm.title="Basculer entre Emojis compacts et Noms complets";
+  bm.onclick=function(e){e.stopPropagation();v252ToggleEmojiMode()};
+  sRow.appendChild(bm);
+ }
+
+ v252ApplyButtonStyle();
+ if(typeof rs==="function"){setTimeout(function(){try{rs();if(typeof updateTierUI==="function")updateTierUI()}catch(e){}},80)}
+}
+
+if(typeof v25ToggleRelief==="function"){
+ var _v25OrigRel252=v25ToggleRelief;
+ v25ToggleRelief=function(){var r=_v25OrigRel252.apply(this,arguments);v252ApplyButtonStyle();return r};
+}
+if(typeof v25ToggleSharp==="function"){
+ var _v25OrigShp252=v25ToggleSharp;
+ v25ToggleSharp=function(){var r=_v25OrigShp252.apply(this,arguments);v252ApplyButtonStyle();return r};
+}
+
+setTimeout(v252BuildCompactHeader,180);
+setTimeout(v252BuildCompactHeader,1150);
+setTimeout(v252BuildCompactHeader,2200);
+
+/* === VER 25.3 : BOUTON MERVEILLES EN EMOJI 🏆 + 58 NOUVELLES MERVEILLES DU MONDE (42 -> 100 SITES) === */
+(function(){
+ if(typeof _V252_EMOJI_MAP!=="undefined"){
+  _V252_EMOJI_MAP.unshift({
+   test:function(id,t){return id==="btnV17Wond"||t.indexOf("merv")>-1},
+   em:"\ud83c\udfc6",
+   tip:"Merveilles du Monde (100 Sites)"
+  });
+ }
+
+ if(typeof _V17_WONDERS!=="undefined"&&Array.isArray(_V17_WONDERS)){
+  var have={};
+  _V17_WONDERS.forEach(function(w){if(w&&w.id)have[w.id]=1;if(w&&w.n)have[normStr(w.n)]=1});
+  var extras=[
+   ["w25_montstmichel","\ud83c\udff0","Mont-Saint-Michel","Normandie, France","Architecture",48.636,-1.511,"Abbaye m\u00e9di\u00e9vale b\u00e9n\u00e9dictine perch\u00e9e sur un \u00eelot granitique cern\u00e9 par les plus grandes mar\u00e9es d'Europe."],
+   ["w25_versailles","\ud83d\udc51","Ch\u00e2teau de Versailles","\u00cele-de-France, France","Architecture",48.805,2.120,"Palais royal de Louis XIV, Galerie des Glaces et 800 hectares de jardins \u00e0 la fran\u00e7aise (UNESCO)."],
+   ["w25_pontdugard","\ud83c\udf09","Pont du Gard","Occitanie, France","Antiquit\u00e9",43.947,4.535,"Plus haut pont-aqueduc romain connu au monde (49 m), b\u00e2ti au Ier si\u00e8cle sans mortier."],
+   ["w25_carcassonne","\ud83c\udff0","Cit\u00e9 de Carcassonne","Occitanie, France","Architecture",43.206,2.363,"Forteresse m\u00e9di\u00e9vale \u00e0 double enceinte de 3 km et 52 tours, restaur\u00e9e par Viollet-le-Duc."],
+   ["w25_chambord","\ud83c\udff0","Ch\u00e2teau de Chambord","Val de Loire, France","Architecture",47.616,1.517,"Chef-d'\u0153uvre de la Renaissance fran\u00e7aise (1519) au c\u00e9l\u00e8bre escalier \u00e0 double r\u00e9volution."],
+   ["w25_puy_aiguilhe","\u26ea","Rocher St-Michel d'Aiguilhe","Le Puy-en-Velay, France","Architecture",45.049,3.882,"Chapelle romane du Xe si\u00e8cle construite au sommet d'une chemin\u00e9e volcanique de 82 m."],
+   ["w25_millau","\ud83c\udf09","Viaduc de Millau","Aveyron, France","Ing\u00e9nierie",44.080,3.023,"Plus haut pont \u00e0 haubans du monde (343 m, plus haut que la Tour Eiffel !), inaugur\u00e9 en 2004."],
+   ["w25_sagrada","\u26ea","Sagrada Fam\u00edlia","Barcelone, Espagne","Architecture",41.404,2.174,"Basilique monumentale d'Antoni Gaud\u00ed en construction depuis 1882, joyau du modernisme."],
+   ["w25_alhambra","\ud83d\udd4c","Alhambra de Grenade","Andalousie, Espagne","Architecture",37.176,-3.588,"Palais-forteresse nasride du XIVe s., sommet de l'art islamique en Europe (Cour des Lions)."],
+   ["w25_acropole","\ud83c\udfdb\ufe0f","Acropole d'Ath\u00e8nes","Ath\u00e8nes, Gr\u00e8ce","Antiquit\u00e9",37.971,23.726,"Parth\u00e9non d\u00e9di\u00e9 \u00e0 Ath\u00e9na (Ve s. av. J.-C.), berceau de l'architecture classique grecque."],
+   ["w25_meteores","\u26f0\ufe0f","Monast\u00e8res des M\u00e9t\u00e9ores","Thessalie, Gr\u00e8ce","Nature",39.721,21.630,"Monast\u00e8res orthodoxes suspendus au sommet de pitons rocheux vertigineux de 400 m."],
+   ["w25_pompei","\ud83c\udf0b","Pomp\u00e9i & V\u00e9suve","Campanie, Italie","Antiquit\u00e9",40.750,14.487,"Cit\u00e9 romaine fig\u00e9e sous les cendres du V\u00e9suve en 79 ap. J.-C., capsule temporelle intacte."],
+   ["w25_venise","\ud83d\udef6","Venise & Place Saint-Marc","V\u00e9n\u00e9tie, Italie","Architecture",45.434,12.338,"Cit\u00e9 lagunaire b\u00e2tie sur 118 \u00eeles et pilotis de bois, joyau de la Renaissance."],
+   ["w25_neuschwanstein","\ud83c\udff0","Ch\u00e2teau de Neuschwanstein","Bavi\u00e8re, Allemagne","Architecture",47.557,10.749,"Ch\u00e2teau f\u00e9erique du XIXe s. perch\u00e9 dans les Alpes bavaroises, mod\u00e8le de Walt Disney."],
+   ["w25_stonehenge","\ud83e\udea8","Stonehenge","Wiltshire, Royaume-Uni","Antiquit\u00e9",51.179,-1.826,"Cercle m\u00e9galithique n\u00e9olithique (3000\u20132000 av. J.-C.) align\u00e9 sur les solstices."],
+   ["w25_giants","\ud83e\udea8","Chauss\u00e9e des G\u00e9ants","Irlande du Nord","Nature",55.241,-6.511,"40 000 colonnes de basalte hexagonales naturelles forg\u00e9es par une coul\u00e9e volcanique."],
+   ["w25_geiranger","\ud83c\udf0a","Fjord de Geiranger","Norv\u00e8ge","Nature",62.101,7.094,"Fjord class\u00e9 UNESCO aux falaises de 1 400 m et cascades des Sept S\u0153urs."],
+   ["w25_hagia","\ud83d\udd4c","Sainte-Sophie (Hagia Sophia)","Istanbul, Turquie","Architecture",41.008,28.980,"Coupole monumentale byzantine de 537 ap. J.-C., chef-d'\u0153uvre d'ing\u00e9nierie antique."],
+   ["w25_pamukkale","\u2668\ufe0f","Pamukkale (Ch\u00e2teau de Coton)","Denizli, Turquie","Nature",37.920,29.121,"Terrasses calcaires blanc pur remplies d'eaux thermales turquoise pr\u00e8s de Hi\u00e9rapolis."],
+   ["w25_cappadoce","\ud83c\udf88","Cappadoce & G\u00f6reme","Anatolie, Turquie","Nature",38.643,34.828,"Chemin\u00e9es de f\u00e9es volcaniques, \u00e9glises rupestres et cit\u00e9s souterraines g\u00e9antes."],
+   ["w25_eljem","\ud83c\udfdb\ufe0f","Amphith\u00e9\u00e2tre d'El Jem","Tunisie","Antiquit\u00e9",35.296,10.707,"3e plus grand amphith\u00e9\u00e2tre romain du monde (35 000 places), chef-d'\u0153uvre de l'Afrique antique."],
+   ["w25_carthage","\ud83c\udfdb\ufe0f","Site de Carthage","Tunis, Tunisie","Antiquit\u00e9",36.853,10.323,"Capitale de l'Empire punique puis m\u00e9tropole romaine majeure en M\u00e9diterran\u00e9e."],
+   ["w25_abousimbel","\ud83d\uddff","Temples d'Abou Simbel","Assouan, \u00c9gypte","Antiquit\u00e9",22.337,31.626,"Colosses de Rams\u00e8s II (20 m) d\u00e9coup\u00e9s et d\u00e9plac\u00e9s bloc par bloc par l'UNESCO en 1968."],
+   ["w25_karnak","\ud83c\udfdb\ufe0f","Temple de Karnak","Louxor, \u00c9gypte","Antiquit\u00e9",25.718,32.657,"Plus vaste complexe religieux antique jamais construit : salle hypostyle de 134 colonnes."],
+   ["w25_lalibela","\u26ea","\u00c9glises Rupestres de Lalibela","\u00c9thiopie","Architecture",12.032,39.041,"11 \u00e9glises m\u00e9di\u00e9vales monolithiques creus\u00e9es d'un seul bloc dans la roche volcanique rouge."],
+   ["w25_victoria","\ud83c\udf0a","Chutes Victoria (Mosi-oa-Tunya)","Zambie / Zimbabwe","Nature",-17.924,25.857,"Rideau d'eau de 1,7 km de large et 108 m de haut : 'La Fum\u00e9e qui gronde'."],
+   ["w25_kilimandjaro","\ud83c\udfd4\ufe0f","Mont Kilimandjaro (5 895 m)","Tanzanie","Nature",-3.067,37.356,"Plus haute montagne isol\u00e9e du monde, volcan enneig\u00e9 dominant la savane \u00e9quatoriale."],
+   ["w25_serengeti","\ud83e\udd81","Crat\u00e8re du Ngorongoro","Tanzanie","Nature",-3.162,35.588,"Plus grande caldeira volcanique intacte du monde (20 km) abritant 25 000 grands mammif\u00e8res."],
+   ["w25_baobabs","\ud83c\udf33","All\u00e9e des Baobabs","Morondava, Madagascar","Nature",-20.251,44.418,"Baobabs g\u00e9ants vieux de 800 ans dress\u00e9s en cath\u00e9drale v\u00e9g\u00e9tale."],
+   ["w25_namib","\ud83c\udfdc\ufe0f","Deadvlei & Dunes de Sossusvlei","Namibie","Nature",-24.759,15.292,"Arbres p\u00e9trifi\u00e9s noirs vieux de 900 ans encercl\u00e9s par des dunes rouges de 325 m."],
+   ["w25_wadirum","\ud83c\udfdc\ufe0f","Wadi Rum (Vall\u00e9e de la Lune)","Jordanie","Nature",29.576,35.419,"D\u00e9sert de gr\u00e8s rouge martien aux arches naturelles et p\u00e9troglyphes mill\u00e9naires."],
+   ["w25_burj","\ud83c\udfd9\ufe0f","Burj Khalifa (828 m)","Duba\u00ef, \u00c9mirats","Ing\u00e9nierie",25.197,55.274,"Plus haut gratte-ciel jamais b\u00e2ti par l'humanit\u00e9 (163 \u00e9tages, record mondial depuis 2010)."],
+   ["w25_persepolis","\ud83c\udfdb\ufe0f","Pers\u00e9polis","Fars, Iran","Antiquit\u00e9",29.935,52.891,"Capitale c\u00e9r\u00e9monielle de l'Empire perse ach\u00e9m\u00e9nide fond\u00e9e par Darius Ier (-518)."],
+   ["w25_samarcande","\ud83d\udd4c","Place du R\u00e9gistan (Samarcande)","Ouzb\u00e9kistan","Architecture",39.655,66.976,"Trois m\u00e9dersas monumentales recouvertes de mosa\u00efques bleu turquoise sur la Route de la Soie."],
+   ["w25_ellora","\ud83d\uded5","Grottes d'Ellora (Temple Kail\u00e2sa)","Maharashtra, Inde","Architecture",20.024,75.179,"Temple monolithique g\u00e9ant sculpt\u00e9 de haut en bas dans une falaise de basalte (VIIIe s.)."],
+   ["w25_potala","\ud83c\udfef","Palais du Potala","Lhassa, Tibet","Architecture",29.655,91.119,"Forteresse-palais de 13 \u00e9tages perch\u00e9e \u00e0 3 700 m d'altitude, ancienne r\u00e9sidence du Dala\u00ef-Lama."],
+   ["w25_terracotta","\ud83d\uddff","Arm\u00e9e de Terre Cuite","Xi'an, Chine","Antiquit\u00e9",34.384,109.278,"Plus de 8 000 soldats, chevaux et chars grandeur nature gardant le mausol\u00e9e de Qin Shi Huang (-210)."],
+   ["w25_zhangjiajie","\u26f0\ufe0f","Piliers de Zhangjiajie","Hunan, Chine","Nature",29.325,110.434,"3 000 aiguilles de gr\u00e8s verticaux plong\u00e9es dans la brume (inspiration directe d'Avatar)."],
+   ["w25_halong","\ud83c\udfdd\ufe0f","Baie d'H\u1ea1 Long","Vietnam","Nature",20.910,107.184,"1 600 \u00eelots et pains de sucre calcaires \u00e9mergeant d'une mer \u00e9meraude (UNESCO)."],
+   ["w25_bagan","\ud83d\uded5","Plaine des 2 000 Temples de Bagan","Myanmar","Architecture",21.172,94.858,"Ancienne capitale royale constell\u00e9e de milliers de pagodes et stupas en brique."],
+   ["w25_borobudur","\ud83d\uded5","Temple de Borobudur","Java, Indon\u00e9sie","Architecture",-7.608,110.204,"Plus grand monument bouddhiste du monde (IXe s.), pyramide \u00e0 gradins orn\u00e9e de 504 Bouddhas."],
+   ["w25_fuji","\ud83d\uddfb","Mont Fuji (3 776 m)","Honshu, Japon","Nature",35.361,138.727,"Volcan sacr\u00e9 au c\u00f4ne sym\u00e9trique parfait, ic\u00f4ne \u00e9ternelle du Japon."],
+   ["w25_himeji","\ud83c\udfef","Ch\u00e2teau de Himeji (H\u00e9ron Blanc)","Hy\u014dgo, Japon","Architecture",34.839,134.694,"Plus beau ch\u00e2teau f\u00e9odal japonais intact du XVIIe s., d'un blanc immacul\u00e9."],
+   ["w25_uluru","\ud83e\udea8","Uluru (Ayers Rock)","Territoire du Nord, Australie","Nature",-25.344,131.037,"Monolithe sacr\u00e9 de gr\u00e8s rouge de 348 m changeant de couleur au lever et coucher du soleil."],
+   ["w25_milford","\ud83c\udf0a","Fjord de Milford Sound","Nouvelle-Z\u00e9lande","Nature",-44.672,167.926,"Fjord glaciaire spectaculaire domin\u00e9 par Mitre Peak et des cascades de 160 m."],
+   ["w25_easter","\ud83d\uddff","Moa\u00efs de l'\u00cele de P\u00e2ques","Rapa Nui, Chili","Antiquit\u00e9",-27.113,-109.349,"Pr\u00e8s de 900 statues monumentales volcaniques (jusqu'\u00e0 10 m) sculpt\u00e9es par le peuple Rapa Nui."],
+   ["w25_uyuni","\ud83e\ude9e","Salar d'Uyuni","Altiplano, Bolivie","Nature",-20.134,-67.489,"Plus grand d\u00e9sert de sel du monde (10 582 km\u00b2) devenant un miroir parfait du ciel."],
+   ["w25_iguazu","\ud83c\udf0a","Chutes d'Iguaz\u00fa","Argentine / Br\u00e9sil","Nature",-25.695,-54.437,"275 cascades titanesques sur 2,7 km en pleine jungle (Gorge du Diable : 82 m)."],
+   ["w25_perito","\ud83e\uddca","Glacier Perito Moreno","Patagonie, Argentine","Nature",-50.470,-73.032,"Muraille de glace bleue de 60 m de haut et 5 km de large en avanc\u00e9e permanente."],
+   ["w25_tikal","\ud83d\uded5","Cit\u00e9 Maya de Tikal","Pet\u00e9n, Guatemala","Antiquit\u00e9",17.222,-89.624,"Pyramides mayas g\u00e9antes (jusqu'\u00e0 70 m) per\u00e7ant la canop\u00e9e de la jungle."],
+   ["w25_teotihuacan","\ud83d\uded5","Teotihuac\u00e1n (Pyramide Soleil)","Mexique","Antiquit\u00e9",19.692,-98.844,"M\u00e9tropole pr\u00e9colombienne myst\u00e9rieuse et sa pyramide du Soleil haute de 65 m."],
+   ["w25_grandcanyon","\ud83c\udfdc\ufe0f","Grand Canyon du Colorado","Arizona, USA","Nature",36.107,-112.113,"Gouffre g\u00e9ologique de 446 km et 1,8 km de profondeur exposant 2 milliards d'ann\u00e9es de roches."],
+   ["w25_antelope","\ud83c\udfdc\ufe0f","Antelope Canyon","Arizona, USA","Nature",36.862,-111.374,"Canyon \u00e9troit sculpt\u00e9 en vagues de gr\u00e8s rouge illumin\u00e9 par des faisceaux solaires verticaux."],
+   ["w25_yellowstone","\u2668\ufe0f","Grand Prismatic Spring","Wyoming, USA","Nature",44.525,-110.838,"Plus grande source chaude des USA aux anneaux concentriques bleu, vert, jaune et orange."],
+   ["w25_goldengate","\ud83c\udf09","Pont du Golden Gate","San Francisco, USA","Ing\u00e9nierie",37.819,-122.478,"Pont suspendu rouge-orange embl\u00e9matique de 2,7 km (1937), merveille du g\u00e9nie civil."],
+   ["w25_niagara","\ud83c\udf0a","Chutes du Niagara","Canada / USA","Nature",43.080,-79.075,"D\u00e9bit ph\u00e9nom\u00e9nal de 2 400 m\u00b3/s plongeant dans le fer \u00e0 cheval canadien."],
+   ["w25_banff","\ud83c\udfd4\ufe0f","Lac Moraine & Banff","Alberta, Canada","Nature",51.322,-116.186,"Lac glaciaire bleu turquoise irr\u00e9el encadr\u00e9 par la Vall\u00e9e des Dix Pics."],
+   ["w25_panama","\ud83d\udea2","Canal de Panama","Panama","Ing\u00e9nierie",9.080,-79.680,"Prouesse d'ing\u00e9nierie reliant Atlantique et Pacifique par un syst\u00e8me d'\u00e9cluses g\u00e9antes (1914)."]
+  ];
+  extras.forEach(function(a){
+   if(!have[a[0]]&&!have[normStr(a[2])]){
+    _V17_WONDERS.push({id:a[0],ico:a[1],n:a[2],loc:a[3],ctry:a[3],cat:a[4],lat:a[5],lon:a[6],desc:a[7],hist:a[7]});
+   }
+  });
+  var wb=$id("btnV17Wond");
+  if(wb){
+   var tot=_V17_WONDERS.length;
+   wb.setAttribute("data-v252-orig","\ud83c\udfc6 Merveilles ("+tot+")");
+   wb.title="Merveilles du Monde ("+tot+" Sites)";
+  }
+ }
+
+ if(typeof v252ApplyButtonStyle==="function"){
+  v252ApplyButtonStyle();
+  setTimeout(v252ApplyButtonStyle,700);
+ }
+})();
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);

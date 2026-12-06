@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 33.1 RAIL LATERAL DEDIE + ORDRE COHERENT</title>
+<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 33.2 COULOIR DROIT GARANTI + MODE ONGLETS NOTION + PLEIN ECRAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@500;700;800;900&family=Oxanium:wght@600;700;800&family=Quantico:wght@700&family=Rajdhani:wght@600;700&family=Russo+One&family=Saira:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
@@ -4999,6 +4999,114 @@ h1,h2,h3,h4,.v26-cal-title,.v264-dock-brand h3,.v29-cc-hd h2{
  .v331-rail-grp{flex-direction:row!important;gap:4px!important}
  .v331-rail-sep,.v331-hide-mob{display:none!important}
  #v263PageNav .v331-rbtn::before{display:none!important}
+}
+
+/* === VER 33.2 FIX COULOIR DROIT 100% SANS CHEVAUCHEMENT (NOTION & PC) + PLEIN ECRAN + MODE ONGLETS + ZOOM OPTIQUE === */
+html{
+ height:auto!important;
+ min-height:100%!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+body{
+ height:auto!important;
+ min-height:100%!important;
+ max-height:none!important;
+ overflow-x:hidden!important;
+ overflow-y:visible!important;
+ box-sizing:border-box!important;
+}
+
+@media(min-width:761px){
+ body{
+  width:100%!important;
+  max-width:100%!important;
+  padding-right:66px!important;
+ }
+ .v263-flow-root{
+  width:100%!important;
+  max-width:100%!important;
+  padding:8px 8px 14px 10px!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+ }
+ .v251-main-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.24fr) minmax(0,1fr)!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+ }
+ .v251-left-col,
+ .v251-right-col,
+ #v32ProdDock,
+ #v26TodoPanel,
+ #v26CalDock,
+ #v32TriDock,
+ #v32CyberDock{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  overflow-x:hidden!important;
+ }
+ .v251-right-col > *,
+ .v251-right-col .v251-compact-clocks,
+ .v251-right-col #v25WxBox{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+ }
+ .v251-right-col [class*="clk"],
+ .v251-right-col .v29-clk-box3d{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+ }
+ .v251-right-col .v271-clock-digits{
+  font-size:clamp(15px,1.75vw,23px)!important;
+  letter-spacing:.6px!important;
+ }
+ .v251-right-col .v25-wx-2h-wrap,
+ .v251-right-col #v26WxRail{
+  max-width:100%!important;
+  overflow-x:auto!important;
+ }
+
+ #v263PageNav{
+  position:fixed!important;
+  top:8px!important;
+  bottom:8px!important;
+  right:6px!important;
+  left:auto!important;
+  width:48px!important;
+  padding:7px 4px!important;
+  gap:3px!important;
+  overflow-y:auto!important;
+  overflow-x:visible!important;
+  scrollbar-width:none!important;
+ }
+ #v263PageNav::-webkit-scrollbar{display:none!important}
+ #v263PageNav .v331-rbtn{
+  width:36px!important;
+  height:30px!important;
+  font-size:14px!important;
+ }
+}
+
+body.v332-tabs-mode .v332-tab-hidden{
+ display:none!important;
+}
+body.v332-tabs-mode .v263-flow-root{
+ min-height:calc(100vh - 16px)!important;
+}
+
+.v332-zoom-lbl{
+ font:900 8.5px ui-monospace,SFMono-Regular,Consolas,monospace!important;
+ letter-spacing:-.2px!important;
 }
 </style>
 </head>
@@ -32365,6 +32473,191 @@ setTimeout(function(){
  v331BuildRightRail();
  if(typeof v264SyncGlobeFill==="function")v264SyncGlobeFill();
 },2300);
+
+/* === VER 33.2 COULOIR DROIT GARANTI + PLEIN ECRAN + GRAND ONGLET + MODE ONGLETS NOTION + ZOOM OPTIQUE === */
+var _v332={
+ tabsMode:false,
+ activeTab:"globe",
+ zoomLevels:[1,0.9,0.82,0.75],
+ zoomIdx:0
+};
+
+(function(){
+ try{
+  var z=Number(localStorage.getItem("v332_zoom_idx"));
+  if(!isNaN(z)&&z>=0&&z<_v332.zoomLevels.length)_v332.zoomIdx=z;
+  _v332.tabsMode=(localStorage.getItem("v332_tabs_mode")==="1");
+ }catch(e){}
+})();
+
+function v332ApplyZoom(){
+ var root=document.querySelector(".v263-flow-root");
+ var z=_v332.zoomLevels[_v332.zoomIdx]||1;
+ if(root){
+  root.style.zoom=(z===1)?"":String(z);
+ }
+ var zb=$id("v332ZoomBtn");
+ if(zb){
+  zb.textContent=Math.round(z*100)+"%";
+  zb.classList.toggle("active",z!==1);
+ }
+ if(typeof v264SyncGlobeFill==="function")setTimeout(v264SyncGlobeFill,90);
+}
+
+function v332CycleZoom(){
+ if(typeof _v27Beep==="function")_v27Beep(740,1320);
+ _v332.zoomIdx=(_v332.zoomIdx+1)%_v332.zoomLevels.length;
+ try{localStorage.setItem("v332_zoom_idx",String(_v332.zoomIdx))}catch(e){}
+ v332ApplyZoom();
+ var pct=Math.round(_v332.zoomLevels[_v332.zoomIdx]*100);
+ toast("\ud83d\udd0d Zoom d'affichage : "+pct+"%"+(pct<100?" (affiche plus de hauteur dans Notion !)":" (taille normale)"));
+}
+
+function v332ApplyTabsView(){
+ document.body.classList.toggle("v332-tabs-mode",_v332.tabsMode);
+ var blocks={
+  globe:[document.querySelector(".v251-main-grid")],
+  todo:[$id("v32ProdDock"),$id("v26TodoPanel")],
+  cal:[$id("v26CalDock")],
+  tri:[$id("v32TriDock")],
+  cyber:[$id("v32CyberDock")]
+ };
+ Object.keys(blocks).forEach(function(k){
+  blocks[k].forEach(function(el){
+   if(!el)return;
+   if(!_v332.tabsMode){
+    el.classList.remove("v332-tab-hidden");
+   }else{
+    el.classList.toggle("v332-tab-hidden",k!==_v332.activeTab);
+   }
+  });
+ });
+ var tb=$id("v332TabsBtn");
+ if(tb){
+  tb.classList.toggle("active",_v332.tabsMode);
+  tb.textContent=_v332.tabsMode?"\ud83d\udcd1":"\ud83d\udcdc";
+  tb.setAttribute("data-tip",_v332.tabsMode?"Mode Onglets ACTIF (1 clic = revenir en Vue Tout Empil\u00e9)":"Basculer en Mode Onglets (id\u00e9al pour la hauteur Notion)");
+ }
+ var nav=$id("v263PageNav");
+ if(nav&&_v332.tabsMode){
+  nav.querySelectorAll("[data-v331-go]").forEach(function(bt){
+   var g=bt.getAttribute("data-v331-go");
+   bt.classList.toggle("active",g===_v332.activeTab||(g==="prod"&&_v332.activeTab==="todo"));
+  });
+ }
+ if(typeof v264SyncGlobeFill==="function")setTimeout(v264SyncGlobeFill,80);
+}
+
+function v332ToggleTabsMode(){
+ if(typeof _v27Beep==="function")_v27Beep(780,1420);
+ _v332.tabsMode=!_v332.tabsMode;
+ try{localStorage.setItem("v332_tabs_mode",_v332.tabsMode?"1":"0")}catch(e){}
+ v332ApplyTabsView();
+ window.scrollTo({top:0,behavior:"smooth"});
+ toast(_v332.tabsMode?"\ud83d\udcd1 Mode Onglets activ\u00e9 \u2014 clique \ud83c\udf0d \u2705 \ud83d\uddd3\ufe0f \ud83d\udd52 \ud83d\udee1\ufe0f \u00e0 droite pour afficher chaque bloc en plein cadre !":"\ud83d\udcdc Vue Tout Empil\u00e9 r\u00e9tablie");
+}
+
+function v332ToggleFullscreen(){
+ if(typeof _v27Beep==="function")_v27Beep(820,1480);
+ var doc=document,el=doc.documentElement;
+ if(doc.fullscreenElement||doc.webkitFullscreenElement){
+  if(doc.exitFullscreen)doc.exitFullscreen().catch(function(){});
+  else if(doc.webkitExitFullscreen)doc.webkitExitFullscreen();
+  return;
+ }
+ var req=el.requestFullscreen||el.webkitRequestFullscreen;
+ if(req){
+  Promise.resolve(req.call(el)).catch(function(){
+   v332OpenFullTab();
+  });
+ }else{
+  v332OpenFullTab();
+ }
+}
+
+function v332OpenFullTab(){
+ if(typeof _v27Beep==="function")_v27Beep(800,1460);
+ try{window.open(location.href,"_blank","noopener,noreferrer")}catch(e){}
+ toast("\u2197\ufe0f Ouverture du Bloc 04 en plein navigateur (hauteur illimit\u00e9e) !");
+}
+
+function v332UpgradeRightRail(){
+ var nav=$id("v263PageNav");
+ if(!nav){
+  if(typeof v331BuildRightRail==="function")v331BuildRightRail();
+  nav=$id("v263PageNav");
+ }
+ if(!nav||nav._v332Upgraded)return;
+ nav._v332Upgraded=true;
+
+ var topGrp=nav.querySelector(".v331-rail-grp");
+ if(topGrp){
+  var bFs=document.createElement("button");
+  bFs.type="button";bFs.className="v331-rbtn gold";bFs.setAttribute("data-v332-act","fs");
+  bFs.setAttribute("data-tip","Plein \u00c9cran (ou ouvre en grand onglet si bloqu\u00e9 par Notion)");
+  bFs.textContent="\u26f6";
+
+  var bPop=document.createElement("button");
+  bPop.type="button";bPop.className="v331-rbtn";bPop.setAttribute("data-v332-act","pop");
+  bPop.setAttribute("data-tip","Ouvrir en Grand Onglet Navigateur (hauteur 100% illimit\u00e9e)");
+  bPop.textContent="\u2197\ufe0f";
+
+  var bTab=document.createElement("button");
+  bTab.id="v332TabsBtn";bTab.type="button";bTab.className="v331-rbtn";bTab.setAttribute("data-v332-act","tabs");
+  bTab.setAttribute("data-tip","Basculer Vue Onglets / Tout Empil\u00e9 (id\u00e9al dans Notion)");
+  bTab.textContent="\ud83d\udcdc";
+
+  var bZm=document.createElement("button");
+  bZm.id="v332ZoomBtn";bZm.type="button";bZm.className="v331-rbtn v332-zoom-lbl";bZm.setAttribute("data-v332-act","zoom");
+  bZm.setAttribute("data-tip","Zoom d'affichage (100% / 90% / 82% / 75%) pour voir plus grand dans Notion");
+  bZm.textContent="100%";
+
+  var sep=document.createElement("div");sep.className="v331-rail-sep";
+  topGrp.insertBefore(sep,topGrp.firstChild);
+  topGrp.insertBefore(bZm,topGrp.firstChild);
+  topGrp.insertBefore(bTab,topGrp.firstChild);
+  topGrp.insertBefore(bPop,topGrp.firstChild);
+  topGrp.insertBefore(bFs,topGrp.firstChild);
+ }
+
+ nav.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!b)return;
+  var a2=b.getAttribute("data-v332-act");
+  if(a2){
+   e.preventDefault();e.stopPropagation();
+   if(a2==="fs")v332ToggleFullscreen();
+   else if(a2==="pop")v332OpenFullTab();
+   else if(a2==="tabs")v332ToggleTabsMode();
+   else if(a2==="zoom")v332CycleZoom();
+   return;
+  }
+  var go=b.getAttribute("data-v331-go");
+  if(go&&_v332.tabsMode&&go!=="top"&&go!=="bottom"){
+   e.preventDefault();e.stopPropagation();
+   _v332.activeTab=(go==="prod")?"todo":go;
+   v332ApplyTabsView();
+   window.scrollTo({top:0,behavior:"smooth"});
+  }
+ },true);
+
+ ["html","body"].forEach(function(tag){
+  var el=document.querySelector(tag);
+  if(el){el.style.removeProperty("max-height")}
+ });
+ v332ApplyZoom();
+ v332ApplyTabsView();
+}
+
+setTimeout(function(){
+ if(typeof v331OrganizeCoherentLayout==="function")v331OrganizeCoherentLayout();
+ v332UpgradeRightRail();
+ if(typeof v264SyncGlobeFill==="function")v264SyncGlobeFill();
+},980);
+setTimeout(function(){
+ v332UpgradeRightRail();
+ if(typeof v264SyncGlobeFill==="function")v264SyncGlobeFill();
+},2400);
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);

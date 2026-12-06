@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 26.1 ULTRA-COMPACT + FLECHES HAUT/BAS 128K</title>
+<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 26.4 ZERO VIDE + CALENDRIER 128K HAUTE HORLOGERIE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@500;700;800;900&family=Oxanium:wght@600;700;800&family=Quantico:wght@700&family=Rajdhani:wght@600;700&family=Russo+One&family=Saira:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
@@ -1890,6 +1890,565 @@ body.v26-gsize-3 .v26-tlist{max-height:310px!important}
  pointer-events:none;
 }
 .v261-sticky-ud .v261-ud-bar{pointer-events:auto}
+
+/* === VER 26.2 FIX 3 TAILLES GLOBE + TO-DO 100% PLEINE LARGEUR + CALENDRIER & FERIES CHRONO DEDIES === */
+.v251-main-grid{
+ align-items:start!important;
+ gap:8px!important;
+}
+.v251-left-col{
+ display:flex!important;
+ flex-direction:column!important;
+}
+.v251-left-col .globe-viewport,
+.globe-viewport{
+ flex:0 0 auto!important;
+ min-height:285px!important;
+ height:clamp(285px,calc(100vh - 288px),348px)!important;
+ max-height:355px!important;
+ transition:height .22s ease,min-height .22s ease,max-height .22s ease!important;
+}
+body.v252-btns-hidden .v251-left-col .globe-viewport,
+body.v252-btns-hidden .globe-viewport{
+ height:clamp(310px,calc(100vh - 255px),378px)!important;
+ max-height:385px!important;
+}
+body.v26-gsize-2 .v251-left-col .globe-viewport,
+body.v26-gsize-2 .globe-viewport{
+ min-height:215px!important;
+ height:220px!important;
+ max-height:225px!important;
+}
+body.v26-gsize-3 .v251-left-col .globe-viewport,
+body.v26-gsize-3 .globe-viewport{
+ min-height:145px!important;
+ height:150px!important;
+ max-height:155px!important;
+}
+
+.v251-right-col{
+ max-height:clamp(368px,calc(100vh - 205px),432px)!important;
+ overflow-y:auto!important;
+ padding:5px 7px!important;
+ gap:4px!important;
+}
+body.v26-gsize-2 .v251-right-col{max-height:305px!important}
+body.v26-gsize-3 .v251-right-col{max-height:235px!important}
+.v26-wx-strip-wrap .v26-arrow-btn{height:46px!important;width:24px!important}
+.v26-wx-rail .v25-wx-2h-cell{flex:0 0 50px!important;min-width:50px!important;padding:3px 2px!important}
+.v251-week-list{max-height:106px!important}
+.v251-wx-hero{padding:3.5px 6px!important}
+.v251-wx-temp .big{font-size:18.5px!important}
+.v251-wx-temp .ico{font-size:18.5px!important}
+
+#v26TodoPanel{
+ grid-column:1 / -1!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ margin:7px 0 0 0!important;
+ padding:8px 11px!important;
+}
+#v26TodoPanel .v26-tlist{
+ max-height:152px!important;
+}
+body.v26-gsize-2 #v26TodoPanel .v26-tlist{max-height:225px!important}
+body.v26-gsize-3 #v26TodoPanel .v26-tlist{max-height:310px!important}
+
+#v26CalDock{
+ grid-column:1 / -1!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ margin:7px 0 4px 0!important;
+ padding:8px 10px!important;
+ border-radius:14px!important;
+ background:linear-gradient(160deg,rgba(8,20,46,.95),rgba(16,12,42,.96) 55%,rgba(6,16,36,.97))!important;
+ border:1.4px solid rgba(192,132,252,.52)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 30px rgba(0,0,0,.52)!important;
+ color:#f8fafc!important;
+ font:700 10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+ display:flex;
+ flex-direction:column;
+ gap:6px;
+}
+.v262-cal-top{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+}
+.v262-cal-split{
+ display:grid;
+ grid-template-columns:minmax(270px,1.15fr) minmax(260px,1fr);
+ gap:10px;
+ align-items:start;
+}
+@media(max-width:860px){.v262-cal-split{grid-template-columns:1fr}}
+#v26CalDock.folded .v262-cal-split{display:none!important}
+
+#v26CalDock #v26CalPanel{
+ margin:0!important;padding:6px 7px!important;
+ border-color:rgba(192,132,252,.36)!important;
+ box-shadow:none!important;
+ animation:none!important;
+}
+#v26CalDock #v26CalPanel::before{display:none!important}
+#v26CalDock .v26-hol-bar{display:none!important}
+
+.v262-hol-panel{
+ display:flex;flex-direction:column;gap:5px;
+ padding:7px 8px;border-radius:11px;
+ background:rgba(6,14,34,.84);
+ border:1.2px solid rgba(251,191,36,.42);
+}
+.v262-hol-hd{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;
+}
+.v262-yr-pills{display:inline-flex;gap:3px;align-items:center}
+.v262-yr-btn{
+ cursor:pointer;padding:2.5px 7px;border-radius:7px;
+ border:1px solid rgba(251,191,36,.45);background:rgba(15,23,42,.88);
+ color:#fef08a;font:800 9.2px system-ui,sans-serif;transition:.12s;
+}
+.v262-yr-btn:hover,.v262-yr-btn.on{background:linear-gradient(135deg,#fbbf24,#f97316);color:#031226;border-color:#fff}
+
+.v262-hol-list{
+ display:flex;flex-direction:column;gap:3.5px;
+ max-height:178px;overflow-y:auto;padding-right:4px;scroll-behavior:smooth;
+}
+.v262-hol-row{
+ cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;
+ padding:5px 8px;border-radius:8px;
+ border:1px solid rgba(56,189,248,.22);background:rgba(15,23,42,.82);
+ color:#f8fafc;font:700 9.6px system-ui,sans-serif;text-align:left;transition:.12s;
+}
+.v262-hol-row:hover{border-color:#38bdf8;background:rgba(14,165,233,.2)}
+.v262-hol-row.past{
+ opacity:.54;background:rgba(15,23,42,.46);border-color:rgba(148,163,184,.2);color:#94a3b8;
+}
+.v262-hol-row.past:hover{opacity:.92;border-color:#94a3b8;color:#e2e8f0}
+.v262-hol-row.past .hn{text-decoration:line-through}
+.v262-hol-row.next{
+ border:1.6px solid #fbbf24!important;
+ background:linear-gradient(90deg,rgba(245,158,11,.28),rgba(16,185,129,.22))!important;
+ color:#fff!important;
+ box-shadow:0 0 14px rgba(251,191,36,.35)!important;
+}
+.v262-hol-row.future{
+ border-color:rgba(0,245,160,.36);background:rgba(8,30,44,.82);
+}
+.v262-hol-tag{
+ flex:none;padding:2px 6.5px;border-radius:99px;font:900 8.4px system-ui,sans-serif;white-space:nowrap;
+}
+.v262-hol-tag.past{background:rgba(148,163,184,.16);color:#94a3b8;border:1px solid rgba(148,163,184,.28)}
+.v262-hol-tag.next{background:linear-gradient(135deg,#fbbf24,#00f5a0);color:#031226;border:1px solid #fff}
+.v262-hol-tag.future{background:rgba(0,245,160,.16);color:#6ee7b7;border:1px solid rgba(0,245,160,.45)}
+
+/* === VER 26.3 ZERO SUPERPOSITION + GRAND ESPACE EN HAUTEUR (GLOBE + METEO 2H/8J + TO-DO XL + CALENDRIER & FERIES XL) === */
+html,body{
+ height:auto!important;
+ min-height:100vh!important;
+ max-height:none!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+}
+.v263-flow-root{
+ height:auto!important;
+ min-height:100vh!important;
+ max-height:none!important;
+ overflow:visible!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:10px!important;
+ padding-bottom:14px!important;
+}
+.v251-main-grid{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ align-items:start!important;
+ gap:12px!important;
+ margin:0!important;
+ flex:0 0 auto!important;
+}
+.v251-left-col,
+.v251-right-col{
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ overflow:visible!important;
+ position:relative!important;
+}
+
+.v251-left-col .globe-viewport,
+.globe-viewport{
+ flex:0 0 auto!important;
+ height:540px!important;
+ min-height:540px!important;
+ max-height:540px!important;
+ transition:height .22s ease,min-height .22s ease,max-height .22s ease!important;
+}
+body.v252-btns-hidden .v251-left-col .globe-viewport,
+body.v252-btns-hidden .globe-viewport{
+ height:575px!important;
+ min-height:575px!important;
+ max-height:575px!important;
+}
+body.v26-gsize-2 .v251-left-col .globe-viewport,
+body.v26-gsize-2 .globe-viewport{
+ height:360px!important;
+ min-height:360px!important;
+ max-height:360px!important;
+}
+body.v26-gsize-3 .v251-left-col .globe-viewport,
+body.v26-gsize-3 .globe-viewport{
+ height:210px!important;
+ min-height:210px!important;
+ max-height:210px!important;
+}
+
+.v251-right-col{
+ padding:8px 10px!important;
+ gap:8px!important;
+}
+.v251-right-col [data-v261-rc="1"]{display:none!important}
+#v25WxBox.v25-wx-box{
+ padding:9px 10px!important;
+ gap:7px!important;
+}
+.v251-wx-hero{padding:6px 9px!important}
+.v251-wx-temp .big{font-size:23px!important}
+.v251-wx-temp .ico{font-size:23px!important}
+.v26-wx-strip-wrap .v26-arrow-btn{height:54px!important;width:26px!important}
+.v26-wx-rail .v25-wx-2h-cell{flex:0 0 56px!important;min-width:56px!important;padding:5px 3px!important}
+.v251-week-list{
+ max-height:none!important;
+ overflow:visible!important;
+ gap:3.5px!important;
+}
+.v251-wday{padding:4.5px 7px!important;font-size:9.8px!important}
+
+#v26TodoPanel{
+ position:relative!important;
+ z-index:2!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ margin:2px 0 0 0!important;
+ padding:11px 13px!important;
+ gap:8px!important;
+}
+#v26TodoPanel .v26-tlist{
+ max-height:270px!important;
+ min-height:110px!important;
+}
+body.v26-gsize-2 #v26TodoPanel .v26-tlist{max-height:340px!important}
+body.v26-gsize-3 #v26TodoPanel .v26-tlist{max-height:430px!important}
+.v26-tcard{padding:7px 10px!important;gap:6px!important}
+
+#v26CalDock{
+ position:relative!important;
+ z-index:2!important;
+ flex:0 0 auto!important;
+ width:100%!important;
+ margin:2px 0 0 0!important;
+ padding:11px 13px!important;
+ gap:9px!important;
+}
+.v262-cal-split{
+ grid-template-columns:minmax(320px,1.15fr) minmax(300px,1fr)!important;
+ gap:14px!important;
+}
+@media(max-width:860px){.v262-cal-split{grid-template-columns:1fr!important}}
+#v26CalDock #v26CalPanel{padding:9px 10px!important;gap:7px!important}
+#v26CalDock .v26-cal-day{min-height:31px!important;padding:4px 2px!important;font-size:10.5px!important}
+#v26CalDock .v26-cal-wnum{font-size:9px!important}
+.v262-hol-panel{padding:9px 10px!important;gap:7px!important}
+.v262-hol-list{max-height:278px!important;gap:4.5px!important}
+.v262-hol-row{padding:6.5px 9px!important;font-size:10.2px!important}
+
+#v263PageNav{
+ position:fixed;right:10px;bottom:48px;z-index:9500;
+ display:flex;flex-direction:column;gap:4px;
+ padding:4px;border-radius:11px;
+ background:rgba(5,14,34,.9);
+ border:1.2px solid rgba(56,189,248,.5);
+ box-shadow:0 8px 24px rgba(0,0,0,.68);
+ backdrop-filter:blur(8px);
+}
+#v263PageNav button{
+ cursor:pointer;width:28px;height:26px;border-radius:7px;
+ border:1px solid rgba(56,189,248,.42);
+ background:rgba(14,165,233,.22);color:#e0f2fe;
+ font:900 11px system-ui,sans-serif;transition:.12s;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+#v263PageNav button:hover{background:linear-gradient(135deg,#38bdf8,#00f5a0);color:#031226;border-color:#fff}
+body.v26-zen-all #v263PageNav{display:none!important}
+
+body::-webkit-scrollbar{width:11px}
+body::-webkit-scrollbar-track{background:#040c1c}
+body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#38bdf8,#00f5a0);border-radius:99px;border:2px solid #040c1c}
+
+/* === VER 26.4 ZERO VIDE GLOBE-TODO + CALENDRIER & JOURS FERIES 128K SYMETRIQUE HAUTE HORLOGERIE === */
+.v251-main-grid{
+ align-items:stretch!important;
+ gap:10px!important;
+}
+.v251-left-col{
+ display:flex!important;
+ flex-direction:column!important;
+ height:100%!important;
+}
+body:not(.v26-gsize-2):not(.v26-gsize-3) .v251-left-col .globe-viewport,
+body:not(.v26-gsize-2):not(.v26-gsize-3) .globe-viewport{
+ flex:1 1 auto!important;
+ height:auto!important;
+ max-height:none!important;
+ min-height:540px!important;
+}
+body.v26-gsize-2 .v251-main-grid,
+body.v26-gsize-3 .v251-main-grid{
+ align-items:start!important;
+}
+
+#v26CalDock{
+ position:relative!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ margin:6px 0 4px 0!important;
+ padding:14px 16px!important;
+ border-radius:18px!important;
+ background:
+  radial-gradient(120% 90% at 10% 0%,rgba(56,189,248,.16),transparent 52%),
+  radial-gradient(100% 90% at 92% 0%,rgba(251,191,36,.14),transparent 50%),
+  linear-gradient(165deg,#071226 0%,#0b132b 48%,#050b1a 100%)!important;
+ border:1.5px solid rgba(148,210,255,.42)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.24),
+  inset 0 -1px 0 rgba(56,189,248,.16),
+  0 20px 52px rgba(0,0,0,.72),
+  0 0 34px rgba(56,189,248,.14)!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:12px!important;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+ color:#f8fafc!important;
+}
+#v26CalDock::before{
+ content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:99px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#38bdf8,#ffd38a,#c084fc,#00f5a0,transparent);
+ opacity:.9;
+}
+
+.v264-dock-head{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+ padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.18);
+}
+.v264-dock-brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v264-dock-brand h3{
+ margin:0;font:900 13px system-ui,-apple-system,sans-serif;letter-spacing:.7px;
+ background:linear-gradient(90deg,#f8fafc,#7dd3fc,#fef08a);
+ -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.v264-kpi-strip{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+}
+@media(max-width:980px){.v264-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.v264-kpi-strip{grid-template-columns:1fr}}
+
+.v264-kpi{
+ position:relative;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:space-between;gap:4px;
+ padding:11px 13px;border-radius:14px;
+ background:linear-gradient(155deg,rgba(15,32,66,.92),rgba(6,13,30,.96));
+ border:1.4px solid rgba(56,189,248,.42);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(0,0,0,.48);
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+ text-align:left;
+}
+.v264-kpi.click{cursor:pointer}
+.v264-kpi.click:hover{transform:translateY(-2px);border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(0,0,0,.62),0 0 22px rgba(56,189,248,.3)}
+.v264-kpi.wk{
+ border-color:rgba(0,245,160,.62);
+ background:linear-gradient(145deg,rgba(6,44,44,.9),rgba(7,18,38,.96));
+ box-shadow:inset 0 1px 0 rgba(167,243,208,.28),0 10px 24px rgba(0,0,0,.5),0 0 18px rgba(0,245,160,.16);
+}
+.v264-kpi.hol{
+ border-color:rgba(251,191,36,.72);
+ background:linear-gradient(145deg,rgba(54,32,12,.88),rgba(28,12,38,.95));
+ box-shadow:inset 0 1px 0 rgba(254,240,138,.3),0 10px 24px rgba(0,0,0,.5),0 0 20px rgba(251,191,36,.2);
+}
+.v264-kpi.astro{
+ border-color:rgba(192,132,252,.58);
+ background:linear-gradient(145deg,rgba(28,18,58,.9),rgba(8,14,34,.96));
+}
+.v264-kpi.yr{
+ border-color:rgba(56,189,248,.58);
+ background:linear-gradient(145deg,rgba(10,34,68,.9),rgba(6,14,32,.96));
+}
+.v264-kpi-lbl{
+ font:800 9.4px system-ui,sans-serif;letter-spacing:.75px;text-transform:uppercase;
+ color:#93c5fd;display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.v264-kpi.wk .v264-kpi-lbl{color:#6ee7b7}
+.v264-kpi.hol .v264-kpi-lbl{color:#fcd34d}
+.v264-kpi.astro .v264-kpi-lbl{color:#d8b4fe}
+.v264-kpi-val{
+ font:900 18.5px system-ui,-apple-system,sans-serif;color:#fff;line-height:1.15;
+ font-variant-numeric:tabular-nums;letter-spacing:-.2px;
+ text-shadow:0 2px 12px rgba(0,0,0,.55);
+}
+.v264-kpi.wk .v264-kpi-val{color:#ecfdf5;text-shadow:0 0 16px rgba(0,245,160,.45)}
+.v264-kpi.hol .v264-kpi-val{color:#fef9c3;text-shadow:0 0 16px rgba(251,191,36,.45)}
+.v264-kpi-sub{font:700 10px system-ui,sans-serif;color:#cbd5e1;opacity:.92}
+.v264-prog{height:5px;border-radius:99px;background:rgba(148,163,184,.22);overflow:hidden;margin-top:3px}
+.v264-prog span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#00f5a0,#fbbf24)}
+
+#v26CalDock .v262-cal-split{
+ display:grid!important;
+ grid-template-columns:1fr 1fr!important;
+ gap:14px!important;
+ align-items:stretch!important;
+}
+@media(max-width:920px){#v26CalDock .v262-cal-split{grid-template-columns:1fr!important}}
+
+#v262CalSlot,
+#v262HolPanel{
+ display:flex!important;
+ flex-direction:column!important;
+ height:100%!important;
+ box-sizing:border-box!important;
+}
+
+#v26CalDock #v26CalPanel{
+ flex:1 1 auto!important;
+ height:100%!important;
+ margin:0!important;
+ padding:13px 14px!important;
+ border-radius:15px!important;
+ background:linear-gradient(160deg,rgba(11,24,52,.94),rgba(5,11,26,.98))!important;
+ border:1.3px solid rgba(125,211,252,.38)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 28px rgba(0,0,0,.48)!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:space-between!important;
+ gap:10px!important;
+}
+#v26CalDock .v26-cal-hd{
+ padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.16);
+}
+#v26CalDock .v26-cal-title{
+ font:900 14px system-ui,-apple-system,sans-serif!important;
+ color:#f8fafc!important;letter-spacing:.6px!important;
+}
+#v26CalDock .v26-cal-nbtn{
+ padding:5px 9px!important;border-radius:9px!important;font-size:11px!important;
+ border:1.2px solid rgba(125,211,252,.42)!important;
+ background:linear-gradient(180deg,rgba(30,41,78,.9),rgba(12,20,42,.95))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 10px rgba(0,0,0,.4)!important;
+}
+#v26CalDock .v26-cal-grid{
+ flex:1 1 auto!important;
+ grid-template-columns:36px repeat(7,1fr)!important;
+ gap:5px!important;
+ align-content:stretch!important;
+}
+#v26CalDock .v26-cal-dow{
+ font:900 9.5px system-ui,sans-serif!important;color:#7dd3fc!important;
+ padding:4px 0!important;letter-spacing:.6px!important;
+}
+#v26CalDock .v26-cal-wnum{
+ font:900 9.6px system-ui,sans-serif!important;
+ border-radius:9px!important;
+ background:linear-gradient(180deg,rgba(192,132,252,.18),rgba(88,28,135,.22))!important;
+ border:1px solid rgba(192,132,252,.36)!important;
+ color:#e9d5ff!important;
+ font-variant-numeric:tabular-nums;
+}
+#v26CalDock .v26-cal-wnum.cur{
+ background:linear-gradient(135deg,rgba(0,245,160,.32),rgba(56,189,248,.32))!important;
+ border:1.4px solid #00f5a0!important;color:#fff!important;
+ box-shadow:0 0 12px rgba(0,245,160,.4)!important;
+}
+#v26CalDock .v26-cal-day{
+ min-height:36px!important;
+ padding:5px 2px!important;
+ border-radius:10px!important;
+ font:800 11.5px system-ui,-apple-system,sans-serif!important;
+ font-variant-numeric:tabular-nums;
+ background:linear-gradient(180deg,rgba(18,34,66,.86),rgba(9,18,38,.92))!important;
+ border:1px solid rgba(148,163,184,.2)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.32)!important;
+}
+#v26CalDock .v26-cal-day.we{
+ background:linear-gradient(180deg,rgba(28,36,70,.88),rgba(14,20,44,.94))!important;
+ color:#93c5fd!important;border-color:rgba(125,211,252,.22)!important;
+}
+#v26CalDock .v26-cal-day.out{opacity:.26!important;box-shadow:none!important}
+#v26CalDock .v26-cal-day.today{
+ border:1.8px solid #00f5a0!important;
+ background:linear-gradient(135deg,rgba(0,245,160,.34),rgba(14,165,233,.36))!important;
+ color:#fff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 18px rgba(0,245,160,.55)!important;
+}
+#v26CalDock .v26-cal-day.hol{
+ border:1.8px solid #fbbf24!important;
+ background:linear-gradient(135deg,rgba(245,158,11,.42),rgba(225,29,72,.38))!important;
+ color:#fef9c3!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 18px rgba(251,191,36,.48)!important;
+}
+#v26CalDock .v26-cal-day.hol::after{
+ content:"\2605";top:2px;right:4px;font-size:8px;color:#fde047;
+ text-shadow:0 0 6px rgba(253,224,71,.9);
+}
+
+.v264-cal-legend{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+ padding-top:6px;border-top:1px solid rgba(148,163,184,.16);
+ font:700 9.2px system-ui,sans-serif;color:#94a3b8;
+}
+.v264-leg-it{display:inline-flex;align-items:center;gap:5px}
+.v264-sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+/* Panneau Jours Feries 128K (Droite - 100% symetrique avec le Calendrier) */
+#v262HolPanel{
+ padding:13px 14px!important;
+ border-radius:15px!important;
+ background:linear-gradient(160deg,rgba(11,24,52,.94),rgba(5,11,26,.98))!important;
+ border:1.3px solid rgba(251,191,36,.44)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 28px rgba(0,0,0,.48)!important;
+ gap:10px!important;
+}
+#v262HolPanel .v262-hol-hd{
+ padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,.16);
+}
+#v262HolPanel .v262-hol-list{
+ flex:1 1 auto!important;
+ max-height:305px!important;
+ gap:5.5px!important;
+ padding-right:5px!important;
+}
+#v262HolPanel .v262-hol-row{
+ padding:8px 11px!important;
+ border-radius:10px!important;
+ font:700 10.6px system-ui,-apple-system,sans-serif!important;
+ background:linear-gradient(180deg,rgba(16,32,64,.88),rgba(8,16,36,.94))!important;
+ border:1.1px solid rgba(125,211,252,.22)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.3)!important;
+}
+#v262HolPanel .v262-hol-row.next{
+ border:1.8px solid #fbbf24!important;
+ background:linear-gradient(95deg,rgba(245,158,11,.34),rgba(16,185,129,.26))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 0 20px rgba(251,191,36,.36)!important;
+}
+#v262HolPanel .v262-hol-row.past{
+ opacity:.52!important;
+ background:rgba(12,20,38,.55)!important;
+ box-shadow:none!important;
+}
+#v262HolPanel .v262-hol-tag{
+ padding:3px 8.5px!important;font-size:8.8px!important;letter-spacing:.3px;
+}
 </style>
 </head>
 <body data-title-style="0">
@@ -21920,6 +22479,560 @@ function v261AttachAllScrollControls(){
  setTimeout(v261AttachAllScrollControls,1400);
  setTimeout(v261AttachAllScrollControls,2600);
 })();
+
+/* === VER 26.2 FIX 3 TAILLES GLOBE + TO-DO 100% LARGEUR + DOCK CALENDRIER & JOURS FERIES CHRONO === */
+var _v262={holYear:(new Date()).getFullYear(),folded:false};
+
+v26CycleGlobeSize=function(forceLvl){
+ playBeep(740,1340);
+ var next=(forceLvl!==undefined)?Number(forceLvl):(((_v26&&_v26.gSize)?(_v26.gSize%3):0)+1);
+ if(typeof _v26!=="undefined")_v26.gSize=next;
+ document.body.classList.remove("v26-gsize-1","v26-gsize-2","v26-gsize-3");
+ document.body.classList.add("v26-gsize-"+next);
+
+ var vp=document.querySelector(".globe-viewport");
+ var rc=document.querySelector(".v251-right-col");
+ var heights={1:330,2:220,3:150};
+ var rMax={1:420,2:305,3:235};
+ var h=heights[next]||330;
+
+ if(vp){
+  vp.style.setProperty("flex","0 0 auto","important");
+  vp.style.setProperty("height",h+"px","important");
+  vp.style.setProperty("min-height",h+"px","important");
+  vp.style.setProperty("max-height",h+"px","important");
+ }
+ if(rc){
+  rc.style.setProperty("max-height",(rMax[next]||420)+"px","important");
+ }
+
+ var sb=$id("btnV26GlobeSize");
+ if(sb){
+  sb.classList.remove("lvl2","lvl3");
+  if(next===1){sb.textContent="\ud83d\udcd0 Globe 1/3";sb.title="Globe 1/3 Normal ("+h+"px) \u2014 clic = 2/3 Moyen"}
+  else if(next===2){sb.textContent="\ud83d\udcd0 Globe 2/3";sb.classList.add("lvl2");sb.title="Globe 2/3 Moyen ("+h+"px) \u2014 clic = 3/3 Compact"}
+  else{sb.textContent="\ud83d\udcd0 Globe 3/3";sb.classList.add("lvl3");sb.title="Globe 3/3 Compact ("+h+"px) \u2014 clic = revenir 1/3 Normal"}
+ }
+
+ var doResize=function(){
+  try{
+   if(typeof rs==="function")rs();
+   if(typeof updateTierUI==="function")updateTierUI();
+   if(typeof v26RenderRoutesMap==="function")v26RenderRoutesMap();
+   if(typeof drawGlobe3D==="function"&&!isMapMode())drawGlobe3D(0);
+  }catch(e){}
+ };
+ doResize();
+ setTimeout(doResize,120);
+ setTimeout(doResize,280);
+
+ var lbl={1:"1/3 Normal ("+h+"px)",2:"2/3 Moyen ("+h+"px \u00b7 + de place To-Do)",3:"3/3 Compact ("+h+"px \u00b7 To-Do XL)"};
+ toast("\ud83d\udcd0 Taille du Globe : "+lbl[next]);
+};
+
+function v262ToggleCalDock(force){
+ playBeep(680,1180);
+ _v262.folded=(force!==undefined)?!!force:!_v262.folded;
+ var dk=$id("v26CalDock");
+ if(dk)dk.classList.toggle("folded",_v262.folded);
+ var bt=$id("btnV262FoldCal");
+ if(bt)bt.textContent=_v262.folded?"\u25bc D\u00e9plier Calendrier & F\u00e9ri\u00e9s":"\u25b2 Replier";
+}
+
+function v262SetHolYear(y){
+ playBeep(700,1220);
+ _v262.holYear=Number(y)||(new Date()).getFullYear();
+ if(typeof _v26c!=="undefined"){_v26c.year=_v262.holYear;if(typeof v26RenderCalendar==="function")v26RenderCalendar()}
+ v262RenderHolidayList();
+}
+
+function v262RenderHolidayList(){
+ var box=$id("v262HolPanel");if(!box||typeof v26FrenchHolidays!=="function")return;
+ var now=new Date(),today0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var curY=now.getFullYear(),y=_v262.holYear||curY;
+ var list=v26FrenchHolidays(y).list;
+ var mNames=["Janv.","F\u00e9v.","Mars","Avr.","Mai","Juin","Juil.","Ao\u00fbt","Sept.","Oct.","Nov.","D\u00e9c."];
+ var jShort=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
+
+ var firstUpIdx=-1;
+ var rows=list.map(function(it,idx){
+  var p=it[0].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var diff=Math.round((dt-today0)/86400000);
+  if(diff>=0&&firstUpIdx<0)firstUpIdx=idx;
+  return{iso:it[0],name:it[1],dt:dt,diff:diff,idx:idx};
+ });
+
+ var html=rows.map(function(r){
+  var cls="future",tagCls="future",tagTxt="Dans "+r.diff+" j";
+  if(r.diff<0){cls="past";tagCls="past";tagTxt="\u2713 Pass\u00e9"}
+  else if(r.idx===firstUpIdx){cls="next";tagCls="next";tagTxt=(r.diff===0?"\ud83c\udf89 AUJ.":"\u2b50 PROCHAIN \u00b7 J-"+r.diff)}
+  var dLbl=jShort[r.dt.getDay()]+" "+r.dt.getDate()+" "+mNames[r.dt.getMonth()]+" "+r.dt.getFullYear();
+  return'<button class="v262-hol-row '+cls+'" data-v262-hol="'+(r.idx===firstUpIdx?"next":"")+'" onclick="v26CalJumpIso(\''+r.iso+'\')" title="Cliquer pour ouvrir cette date dans le calendrier et la To-Do">'+
+   '<span style="min-width:0;flex:1"><span class="hn">'+r.name+'</span> <small style="opacity:.82">\u00b7 '+dLbl+'</small></span>'+
+   '<span class="v262-hol-tag '+tagCls+'">'+tagTxt+'</span>'+
+  '</button>';
+ }).join("");
+
+ box.innerHTML=
+  '<div class="v262-hol-hd">'+
+   '<span style="font-size:10px;font-weight:900;color:#ffd38a">\ud83c\udf86 JOURS F\u00c9RI\u00c9S '+y+' PAR ORDRE (11)</span>'+
+   '<div style="display:flex;align-items:center;gap:4px">'+
+    '<div class="v262-yr-pills">'+
+     '<button class="v262-yr-btn'+(y===curY?" on":"")+'" onclick="v262SetHolYear('+curY+')">'+curY+'</button>'+
+     '<button class="v262-yr-btn'+(y===curY+1?" on":"")+'" onclick="v262SetHolYear('+(curY+1)+')">'+(curY+1)+'</button>'+
+     '<button class="v262-yr-btn" onclick="v262SetHolYear('+(y+1)+')" title="Ann\u00e9e suivante">+1 an</button>'+
+    '</div>'+
+    '<span id="v262HolUdSlot"></span>'+
+   '</div>'+
+  '</div>'+
+  '<div class="v262-hol-list v261-sc" id="v262HolList">'+html+'</div>';
+
+ var slot=$id("v262HolUdSlot");
+ if(slot&&typeof _v261MakeBar==="function"){
+  slot.appendChild(_v261MakeBar(function(){return $id("v262HolList")},"Jours f\u00e9ri\u00e9s "+y));
+ }
+
+ setTimeout(function(){
+  var hl=$id("v262HolList");if(!hl)return;
+  var nx=hl.querySelector('[data-v262-hol="next"]');
+  if(nx){
+   hl.scrollTop=Math.max(0,nx.offsetTop-hl.offsetTop-48);
+  }
+ },40);
+}
+
+function v262ArrangeFullWidthLayout(){
+ var grid=document.querySelector(".v251-main-grid");
+ var todo=$id("v26TodoPanel");
+ var cal=$id("v26CalPanel");
+ if(!grid||!grid.parentElement)return;
+ var host=grid.parentElement;
+
+ if(todo){
+  if(todo.parentElement!==host||grid.nextElementSibling!==todo){
+   host.insertBefore(todo,grid.nextSibling);
+  }
+ }
+
+ var dock=$id("v26CalDock");
+ if(!dock){
+  dock=document.createElement("div");
+  dock.id="v26CalDock";
+  dock.innerHTML=
+   '<div class="v262-cal-top">'+
+    '<span style="font-size:11px;font-weight:900;color:#e9d5ff">\ud83d\uddd3\ufe0f CALENDRIER 128K &amp; JOURS F\u00c9RI\u00c9S PAR ORDRE (2026 \u00b7 2027 \u00b7 \u00c9VOLUTIF)</span>'+
+    '<button id="btnV262FoldCal" class="v26-tact" onclick="v262ToggleCalDock()">\u25b2 Replier</button>'+
+   '</div>'+
+   '<div class="v262-cal-split">'+
+    '<div id="v262CalSlot"></div>'+
+    '<div class="v262-hol-panel" id="v262HolPanel"></div>'+
+   '</div>';
+ }
+ var anchor=todo||grid;
+ if(dock.parentElement!==host||anchor.nextElementSibling!==dock){
+  host.insertBefore(dock,anchor.nextSibling);
+ }
+
+ var calSlot=$id("v262CalSlot");
+ if(cal&&calSlot&&cal.parentElement!==calSlot){
+  calSlot.appendChild(cal);
+ }
+
+ if(typeof v26RenderCalendar==="function")v26RenderCalendar();
+ v262RenderHolidayList();
+
+ var curLvl=(typeof _v26!=="undefined"&&_v26.gSize)?_v26.gSize:1;
+ var vp=document.querySelector(".globe-viewport");
+ var rc=document.querySelector(".v251-right-col");
+ var hMap={1:330,2:220,3:150},rMap={1:420,2:305,3:235};
+ if(vp){
+  vp.style.setProperty("flex","0 0 auto","important");
+  vp.style.setProperty("height",(hMap[curLvl]||330)+"px","important");
+  vp.style.setProperty("min-height",(hMap[curLvl]||330)+"px","important");
+  vp.style.setProperty("max-height",(hMap[curLvl]||330)+"px","important");
+ }
+ if(rc){
+  rc.style.setProperty("max-height",(rMap[curLvl]||420)+"px","important");
+ }
+ if(typeof rs==="function"){setTimeout(function(){try{rs();if(typeof updateTierUI==="function")updateTierUI()}catch(e){}},90)}
+}
+
+if(typeof v26CalNav==="function"&&!v26CalNav._v262Sync){
+ var _v26OrigCalNav262=v26CalNav;
+ v26CalNav=function(dm,dy){
+  var r=_v26OrigCalNav262(dm,dy);
+  if(typeof _v26c!=="undefined"&&_v26c.year!==_v262.holYear){
+   _v262.holYear=_v26c.year;
+   v262RenderHolidayList();
+  }
+  return r;
+ };
+ v26CalNav._v262Sync=true;
+}
+
+setTimeout(v262ArrangeFullWidthLayout,260);
+setTimeout(v262ArrangeFullWidthLayout,1350);
+setTimeout(v262ArrangeFullWidthLayout,2550);
+
+/* === VER 26.3 ZERO SUPERPOSITION + DEVERROUILLAGE HAUTEUR PAGE + GRAND FORMAT GLOBE/METEO/TO-DO/CALENDRIER === */
+function v263UnlockPageFlow(){
+ var grid=document.querySelector(".v251-main-grid");
+ if(!grid)return;
+
+ var cur=grid.parentElement,rootHost=grid.parentElement;
+ while(cur&&cur!==document.documentElement){
+  var cs=getComputedStyle(cur);
+  if(cur===document.body||cs.overflowY==="hidden"||cs.overflow==="hidden"||cs.height===window.innerHeight+"px"||cs.display==="grid"){
+   cur.style.setProperty("height","auto","important");
+   cur.style.setProperty("max-height","none","important");
+   cur.style.setProperty("overflow-y","visible","important");
+   if(cur===grid.parentElement){
+    cur.classList.add("v263-flow-root");
+   }
+  }
+  cur=cur.parentElement;
+ }
+ document.documentElement.style.setProperty("height","auto","important");
+ document.documentElement.style.setProperty("overflow-y","auto","important");
+ document.body.style.setProperty("height","auto","important");
+ document.body.style.setProperty("overflow-y","auto","important");
+
+ var todo=$id("v26TodoPanel"),dock=$id("v26CalDock");
+ if(rootHost){
+  var footerBar=null;
+  Array.prototype.slice.call(rootHost.children).forEach(function(ch){
+   if(ch===grid||ch===todo||ch===dock)return;
+   var t=(ch.textContent||"");
+   if(t.indexOf("SYNCHRO V5")>-1||t.indexOf("PLEIN")>-1||t.indexOf("CIBLE :")>-1){
+    footerBar=ch;
+    ch.style.setProperty("position","relative","important");
+    ch.style.setProperty("margin-top","6px","important");
+    ch.style.setProperty("flex","0 0 auto","important");
+   }
+  });
+  if(todo){
+   if(footerBar)rootHost.insertBefore(todo,footerBar);
+   else rootHost.insertBefore(todo,grid.nextSibling);
+  }
+  if(dock){
+   if(footerBar)rootHost.insertBefore(dock,footerBar);
+   else if(todo)rootHost.insertBefore(dock,todo.nextSibling);
+   else rootHost.insertBefore(dock,grid.nextSibling);
+  }
+ }
+
+ var rc=document.querySelector(".v251-right-col");
+ if(rc){
+  rc.style.setProperty("height","auto","important");
+  rc.style.setProperty("max-height","none","important");
+  rc.style.setProperty("overflow","visible","important");
+  Array.prototype.slice.call(rc.children).forEach(function(ch){
+   if(ch.id==="v25WxBox"||ch.id==="v26CalPanel"||ch.getAttribute("data-v261-rc")==="1")return;
+   var t=ch.textContent||"";
+   var hasClocks=t.indexOf("CADRANS")>-1||t.indexOf("UTC")>-1||t.indexOf("Heure")>-1;
+   var hasOldWx=(t.indexOf("09h")>-1&&t.indexOf("15h")>-1)||t.indexOf("Vid\u00e9os")>-1||t.indexOf("Ind\u00e9p.")>-1||t.indexOf("Journ\u00e9e compl\u00e8te")>-1;
+   if(hasOldWx&&!hasClocks){
+    ch.style.setProperty("display","none","important");
+   }else if(hasOldWx&&hasClocks){
+    Array.prototype.slice.call(ch.children).forEach(function(sub){
+     if(sub.id==="v25WxBox")return;
+     var st=sub.textContent||"";
+     var sClk=st.indexOf("CADRANS")>-1||st.indexOf("UTC")>-1||st.indexOf("Heure")>-1;
+     var sWx=(st.indexOf("09h")>-1&&st.indexOf("15h")>-1)||st.indexOf("Vid\u00e9os")>-1||st.indexOf("Ind\u00e9p.")>-1||st.indexOf("Journ\u00e9e compl\u00e8te")>-1;
+     if(sWx&&!sClk)sub.style.setProperty("display","none","important");
+    });
+   }
+  });
+  var wx=$id("v25WxBox");
+  if(wx&&wx.parentElement!==rc)rc.appendChild(wx);
+  if(typeof v25RenderWxRightBox==="function")v25RenderWxRightBox();
+ }
+
+ v26CycleGlobeSize((typeof _v26!=="undefined"&&_v26.gSize)?_v26.gSize:1,true);
+
+ if(!$id("v263PageNav")){
+  var nav=document.createElement("div");nav.id="v263PageNav";
+  nav.innerHTML=
+   '<button title="Tout en haut (Globe & M\u00e9t\u00e9o)" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">\u25b2</button>'+
+   '<button title="Aller \u00e0 la To-Do List" onclick="var e=$id(\'v26TodoPanel\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">\u2705</button>'+
+   '<button title="Aller au Calendrier & Jours F\u00e9ri\u00e9s" onclick="var e=$id(\'v26CalDock\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'start\'})">\ud83d\uddd3\ufe0f</button>'+
+   '<button title="Tout en bas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:\'smooth\'})">\u25bc</button>';
+  document.body.appendChild(nav);
+ }
+}
+
+v26CycleGlobeSize=function(forceLvl,silent){
+ if(!silent)playBeep(740,1340);
+ var next=(forceLvl!==undefined)?Number(forceLvl):(((_v26&&_v26.gSize)?(_v26.gSize%3):0)+1);
+ if(typeof _v26!=="undefined")_v26.gSize=next;
+ document.body.classList.remove("v26-gsize-1","v26-gsize-2","v26-gsize-3");
+ document.body.classList.add("v26-gsize-"+next);
+
+ var vp=document.querySelector(".globe-viewport");
+ var heights={1:540,2:360,3:210};
+ var h=heights[next]||540;
+ if(vp){
+  vp.style.setProperty("flex","0 0 auto","important");
+  vp.style.setProperty("height",h+"px","important");
+  vp.style.setProperty("min-height",h+"px","important");
+  vp.style.setProperty("max-height",h+"px","important");
+ }
+
+ var sb=$id("btnV26GlobeSize");
+ if(sb){
+  sb.classList.remove("lvl2","lvl3");
+  if(next===1){sb.textContent="\ud83d\udcd0 Globe 1/3";sb.title="Globe 1/3 Grand (540px) \u2014 clic = 2/3 Moyen (360px)"}
+  else if(next===2){sb.textContent="\ud83d\udcd0 Globe 2/3";sb.classList.add("lvl2");sb.title="Globe 2/3 Moyen (360px) \u2014 clic = 3/3 Compact (210px)"}
+  else{sb.textContent="\ud83d\udcd0 Globe 3/3";sb.classList.add("lvl3");sb.title="Globe 3/3 Compact (210px) \u2014 clic = revenir 1/3 Grand (540px)"}
+ }
+
+ var doResize=function(){
+  try{
+   if(typeof rs==="function")rs();
+   if(typeof updateTierUI==="function")updateTierUI();
+   if(typeof v26RenderRoutesMap==="function")v26RenderRoutesMap();
+   if(typeof drawGlobe3D==="function"&&!isMapMode())drawGlobe3D(0);
+  }catch(e){}
+ };
+ doResize();setTimeout(doResize,120);setTimeout(doResize,280);
+
+ if(!silent){
+  var lbl={1:"1/3 Grand (540px)",2:"2/3 Moyen (360px)",3:"3/3 Compact (210px \u00b7 Focus To-Do)"};
+  toast("\ud83d\udcd0 Taille du Globe : "+lbl[next]);
+ }
+};
+
+setTimeout(v263UnlockPageFlow,320);
+setTimeout(v263UnlockPageFlow,1450);
+setTimeout(v263UnlockPageFlow,2700);
+
+/* === VER 26.4 ZERO VIDE GLOBE-TODO + CALENDRIER 128K SYMETRIQUE & 4 ENCADRES TELEMETRIE === */
+function v264SyncGlobeFill(){
+ var grid=document.querySelector(".v251-main-grid");
+ var lc=document.querySelector(".v251-left-col");
+ var rc=document.querySelector(".v251-right-col");
+ var vp=document.querySelector(".globe-viewport");
+ if(!grid||!lc||!rc||!vp)return;
+
+ var lvl=(typeof _v26!=="undefined"&&_v26.gSize)?_v26.gSize:1;
+ if(lvl===1){
+  rc.style.setProperty("max-height","none","important");
+  rc.style.setProperty("overflow","visible","important");
+  var otherH=0;
+  Array.prototype.slice.call(lc.children).forEach(function(ch){
+   if(ch===vp||ch.offsetHeight===0)return;
+   var cs=getComputedStyle(ch);
+   otherH+=ch.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+  });
+  var lcCs=getComputedStyle(lc);
+  var lcPad=(parseFloat(lcCs.paddingTop)||0)+(parseFloat(lcCs.paddingBottom)||0);
+  var targetVpH=Math.max(520,Math.round(rc.offsetHeight-otherH-lcPad-6));
+
+  vp.style.setProperty("flex","1 1 auto","important");
+  vp.style.setProperty("min-height",targetVpH+"px","important");
+  vp.style.setProperty("height",targetVpH+"px","important");
+  vp.style.setProperty("max-height","none","important");
+ }else{
+  var h=(lvl===2)?340:210;
+  vp.style.setProperty("flex","0 0 auto","important");
+  vp.style.setProperty("min-height",h+"px","important");
+  vp.style.setProperty("height",h+"px","important");
+  vp.style.setProperty("max-height",h+"px","important");
+  var lcH=Math.max(h+120,lc.offsetHeight);
+  rc.style.setProperty("max-height",lcH+"px","important");
+  rc.style.setProperty("overflow-y","auto","important");
+ }
+
+ try{
+  if(typeof rs==="function")rs();
+  if(typeof updateTierUI==="function")updateTierUI();
+  if(typeof v26RenderRoutesMap==="function")v26RenderRoutesMap();
+  if(typeof drawGlobe3D==="function"&&!isMapMode())drawGlobe3D(0);
+ }catch(e){}
+}
+
+v26CycleGlobeSize=function(forceLvl,silent){
+ if(!silent)playBeep(740,1340);
+ var next=(forceLvl!==undefined)?Number(forceLvl):(((_v26&&_v26.gSize)?(_v26.gSize%3):0)+1);
+ if(typeof _v26!=="undefined")_v26.gSize=next;
+ document.body.classList.remove("v26-gsize-1","v26-gsize-2","v26-gsize-3");
+ document.body.classList.add("v26-gsize-"+next);
+
+ var sb=$id("btnV26GlobeSize");
+ if(sb){
+  sb.classList.remove("lvl2","lvl3");
+  if(next===1){sb.textContent="\ud83d\udcd0 Globe 1/3";sb.title="Globe 1/3 Pleine Hauteur (z\u00e9ro espace) \u2014 clic = 2/3 Moyen"}
+  else if(next===2){sb.textContent="\ud83d\udcd0 Globe 2/3";sb.classList.add("lvl2");sb.title="Globe 2/3 Moyen \u2014 clic = 3/3 Compact"}
+  else{sb.textContent="\ud83d\udcd0 Globe 3/3";sb.classList.add("lvl3");sb.title="Globe 3/3 Compact \u2014 clic = revenir 1/3 Pleine Hauteur"}
+ }
+ v264SyncGlobeFill();
+ setTimeout(v264SyncGlobeFill,120);
+ setTimeout(v264SyncGlobeFill,320);
+ if(!silent){
+  var lbl={1:"1/3 Pleine Hauteur (align\u00e9 jusqu'en bas)",2:"2/3 Moyen",3:"3/3 Compact (Focus To-Do)"};
+  toast("\ud83d\udcd0 Taille du Globe : "+lbl[next]);
+ }
+};
+
+if(typeof v25RenderWxRightBox==="function"&&!v25RenderWxRightBox._v264Fill){
+ var _v26OrigWx264=v25RenderWxRightBox;
+ v25RenderWxRightBox=function(){
+  var r=_v26OrigWx264.apply(this,arguments);
+  setTimeout(v264SyncGlobeFill,60);
+  return r;
+ };
+ v25RenderWxRightBox._v264Fill=true;
+}
+if(typeof v252ToggleButtons==="function"&&!v252ToggleButtons._v264Fill){
+ var _v26OrigHide264=v252ToggleButtons;
+ v252ToggleButtons=function(){
+  var r=_v26OrigHide264.apply(this,arguments);
+  setTimeout(v264SyncGlobeFill,80);
+  return r;
+ };
+ v252ToggleButtons._v264Fill=true;
+}
+window.addEventListener("resize",function(){clearTimeout(window._v264ResT);window._v264ResT=setTimeout(v264SyncGlobeFill,120)});
+
+function _v264MoonInfo(dt){
+ var jd=dt.getTime()/86400000+2440587.5,T=(jd-2451545)/36525,r=Math.PI/180;
+ var L0=(280.46646+36000.76983*T)%360,M=(357.52911+35999.05029*T)%360;
+ var C=(1.914602-0.004817*T)*Math.sin(M*r)+0.019993*Math.sin(2*M*r);
+ var sLon=(L0+C)%360;
+ var Lp=(218.3164477+481267.88123421*T)%360,Dm=(297.8501921+445267.1114034*T)%360,Mp=(134.9633964+477198.8675055*T)%360;
+ var mLon=Lp+6.289*Math.sin(Mp*r)+1.274*Math.sin((2*Dm-Mp)*r)+0.658*Math.sin(2*Dm*r);
+ var el=((mLon-sLon)%360+360)%360;
+ var pct=Math.round((1-Math.cos(el*r))*50);
+ var ic="\ud83c\udf11",nm="Nouvelle Lune";
+ if(el<22||el>=338){ic="\ud83c\udf11";nm="Nouvelle Lune"}
+ else if(el<68){ic="\ud83c\udf12";nm="Premier Croissant"}
+ else if(el<112){ic="\ud83c\udf13";nm="Premier Quartier"}
+ else if(el<158){ic="\ud83c\udf14";nm="Gibbeuse Croissante"}
+ else if(el<202){ic="\ud83c\udf15";nm="Pleine Lune"}
+ else if(el<248){ic="\ud83c\udf16";nm="Gibbeuse D\u00e9croissante"}
+ else if(el<292){ic="\ud83c\udf17";nm="Dernier Quartier"}
+ else{ic="\ud83c\udf18";nm="Croissant D\u00e9croissant"}
+ return{ic:ic,nm:nm,pct:pct};
+}
+
+function _v264SeasonInfo(dt){
+ var y=dt.getFullYear(),t0=new Date(y,dt.getMonth(),dt.getDate());
+ var ev=[
+  {d:new Date(y,2,20),cur:"\u2744\ufe0f Hiver",nxt:"\ud83c\udf38 Printemps"},
+  {d:new Date(y,5,21),cur:"\ud83c\udf38 Printemps",nxt:"\u2600\ufe0f \u00c9t\u00e9"},
+  {d:new Date(y,8,22),cur:"\u2600\ufe0f \u00c9t\u00e9",nxt:"\ud83c\udf42 Automne"},
+  {d:new Date(y,11,21),cur:"\ud83c\udf42 Automne",nxt:"\u2744\ufe0f Hiver"},
+  {d:new Date(y+1,2,20),cur:"\u2744\ufe0f Hiver",nxt:"\ud83c\udf38 Printemps"}
+ ];
+ for(var i=0;i<ev.length;i++){
+  var diff=Math.round((ev[i].d-t0)/86400000);
+  if(diff>=0)return{cur:ev[i].cur,nxt:ev[i].nxt,diff:diff};
+ }
+ return{cur:"\u2744\ufe0f Hiver",nxt:"\ud83c\udf38 Printemps",diff:90};
+}
+
+function _v264IsoWeeksInYear(y){
+ return(typeof _v26IsoWeek==="function")?_v26IsoWeek(new Date(y,11,28)):52;
+}
+
+function v264UpgradeCalendar128K(){
+ var dock=$id("v26CalDock");if(!dock)return;
+ var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+ var mNames=["Janvier","F\u00e9vrier","Mars","Avril","Mai","Juin","Juillet","Ao\u00fbt","Septembre","Octobre","Novembre","D\u00e9cembre"];
+ var jFull=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
+ var curWk=(typeof _v26IsoWeek==="function")?_v26IsoWeek(now):1;
+ var totWk=_v264IsoWeeksInYear(y);
+ var startY=new Date(y,0,1),endY=new Date(y+1,0,1);
+ var dayOfY=Math.floor((now-startY)/86400000)+1;
+ var daysInY=Math.round((endY-startY)/86400000);
+ var yrPct=Math.round((dayOfY/daysInY)*100);
+ var daysInM=(new Date(y,m+1,0)).getDate();
+ var remDaysY=daysInY-dayOfY;
+
+ var up=(typeof v26UpcomingHolidays==="function")?v26UpcomingHolidays():[];
+ var nxtH=up[0]||null;
+ var holVal=nxtH?(nxtH.name+(nxtH.diff===0?" \u00b7 AUJ.!":(" \u00b7 J-"+nxtH.diff))):"\u2014";
+ var holSub=nxtH?(jFull[nxtH.dateObj.getDay()]+" "+nxtH.dateObj.getDate()+" "+mNames[nxtH.dateObj.getMonth()]+" "+nxtH.dateObj.getFullYear()):"Calendrier pr\u00eat";
+ var holIso=nxtH?nxtH.iso:"";
+
+ var moon=_v264MoonInfo(now),seas=_v264SeasonInfo(now);
+ var activeTodo=(typeof _v26!=="undefined"&&_v26.tasks)?_v26.tasks.filter(function(t){return t.st!=="done"}).length:0;
+
+ var topHd=dock.querySelector(".v262-cal-top");
+ if(topHd){
+  topHd.className="v262-cal-top v264-dock-head";
+  var foldTxt=(typeof _v262!=="undefined"&&_v262.folded)?"\u25bc D\u00e9plier Calendrier & F\u00e9ri\u00e9s":"\u25b2 Replier";
+  topHd.innerHTML=
+   '<div class="v264-dock-brand">'+
+    '<h3>\ud83d\uddd3\ufe0f CHRONOGRAPHE CALENDRIER &amp; JOURS F\u00c9RI\u00c9S</h3>'+
+    '<span class="v26-128k-badge">\ud83d\udc8e 128K HAUTE HORLOGERIE</span>'+
+   '</div>'+
+   '<button id="btnV262FoldCal" class="v26-tact" onclick="v262ToggleCalDock()">'+foldTxt+'</button>';
+ }
+
+ var strip=$id("v264KpiStrip");
+ if(!strip){
+  strip=document.createElement("div");strip.id="v264KpiStrip";strip.className="v264-kpi-strip";
+  var split=dock.querySelector(".v262-cal-split");
+  if(split)dock.insertBefore(strip,split);else dock.appendChild(strip);
+ }
+ strip.innerHTML=
+  '<button class="v264-kpi wk click" onclick="v26CalGoToday()" title="Revenir sur la semaine en cours">'+
+   '<div class="v264-kpi-lbl"><span>\ud83d\udcc6 SEMAINE EN COURS</span><span>ISO '+y+'</span></div>'+
+   '<div class="v264-kpi-val">SEMAINE '+curWk+' <small style="font-size:11px;opacity:.78">/ '+totWk+'</small></div>'+
+   '<div class="v264-kpi-sub">Jour '+dayOfY+' / '+daysInY+' \u00b7 Reste '+remDaysY+' j en '+y+'</div>'+
+   '<div class="v264-prog"><span style="width:'+yrPct+'%"></span></div>'+
+  '</button>'+
+  '<button class="v264-kpi hol click" onclick="'+(holIso?("v26CalJumpIso('"+holIso+"')"):"v26CalGoToday()")+'" title="Cliquer pour ouvrir le prochain jour f\u00e9ri\u00e9 sur le calendrier">'+
+   '<div class="v264-kpi-lbl"><span>\ud83c\udf86 PROCHAIN JOUR F\u00c9RI\u00c9</span><span>'+(nxtH?("J-"+nxtH.diff):"")+'</span></div>'+
+   '<div class="v264-kpi-val">'+holVal+'</div>'+
+   '<div class="v264-kpi-sub">'+holSub+'</div>'+
+  '</button>'+
+  '<div class="v264-kpi astro">'+
+   '<div class="v264-kpi-lbl"><span>\ud83c\udf19 LUNE &amp; SAISON LIVE</span><span>'+moon.pct+'%</span></div>'+
+   '<div class="v264-kpi-val">'+moon.ic+' '+moon.nm+'</div>'+
+   '<div class="v264-kpi-sub">'+seas.cur+' \u00b7 '+seas.nxt+' dans '+seas.diff+' j</div>'+
+  '</div>'+
+  '<button class="v264-kpi yr click" onclick="var p=$id(\'v26TodoPanel\');if(p)p.scrollIntoView({behavior:\'smooth\'})" title="Voir les t\u00e2ches actives dans la To-Do">'+
+   '<div class="v264-kpi-lbl"><span>\ud83d\udcc5 AUJOURD\'HUI &amp; BILAN</span><span>'+yrPct+'% ANN\u00c9E</span></div>'+
+   '<div class="v264-kpi-val">'+jFull[now.getDay()].slice(0,3)+'. '+now.getDate()+' '+mNames[m].slice(0,4)+'. '+y+'</div>'+
+   '<div class="v264-kpi-sub">Jour '+now.getDate()+'/'+daysInM+' du mois \u00b7 \u2705 '+activeTodo+' t\u00e2che(s) active(s)</div>'+
+  '</button>';
+
+ var calPn=$id("v26CalPanel");
+ if(calPn&&!$id("v264CalLegend")){
+  var lg=document.createElement("div");lg.id="v264CalLegend";lg.className="v264-cal-legend";
+  lg.innerHTML=
+   '<span class="v264-leg-it"><span class="v264-sw" style="background:#00f5a0"></span>Aujourd\'hui</span>'+
+   '<span class="v264-leg-it"><span class="v264-sw" style="background:linear-gradient(135deg,#fbbf24,#e11d48)"></span>Jour F\u00e9ri\u00e9 \u2605</span>'+
+   '<span class="v264-leg-it"><span class="v264-sw" style="background:#c084fc"></span>Semaine ISO</span>'+
+   '<span class="v264-leg-it"><span class="v264-sw" style="background:#00f5a0;border-radius:50%"></span>Deadline To-Do</span>';
+  calPn.appendChild(lg);
+ }
+
+ setTimeout(function(){
+  var cp=$id("v26CalPanel"),hl=$id("v262HolList");
+  if(cp&&hl&&cp.offsetHeight>160){
+   hl.style.maxHeight=Math.max(240,cp.offsetHeight-74)+"px";
+  }
+ },60);
+}
+
+["v26RenderCalendar","v262RenderHolidayList","v262ArrangeFullWidthLayout","v26RenderTodoPanel"].forEach(function(fn){
+ if(typeof window[fn]==="function"&&!window[fn]._v264Hook){
+  var orig=window[fn];
+  window[fn]=function(){
+   var r=orig.apply(this,arguments);
+   setTimeout(v264UpgradeCalendar128K,25);
+   return r;
+  };
+  window[fn]._v264Hook=true;
+ }
+});
+
+setTimeout(function(){v264UpgradeCalendar128K();v264SyncGlobeFill()},350);
+setTimeout(function(){v264UpgradeCalendar128K();v264SyncGlobeFill()},1450);
+setTimeout(function(){v264UpgradeCalendar128K();v264SyncGlobeFill()},2750);
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);

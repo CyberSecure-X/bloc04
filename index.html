@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 49.0 CALQUE SPATIAL PBR 3D LIVE + ZERO BOUSSOLE + CARTES DROITES NETTES</title>
+<title>04 - ASCENSION ULTIMATE — Globe 3D HD, Frontières &amp; Cadrans Luxe Ver 50.0 EDITION SUPREME - 1 SOLEIL/LUNE PBR TEMPS REEL + SATELLITES REELS + GYRO-BOUSSOLE 3D + SUPER TO-DO PRO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@600;700&family=Exo+2:wght@600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Michroma&family=Orbitron:wght@500;700;800;900&family=Oxanium:wght@600;700;800&family=Quantico:wght@700&family=Rajdhani:wght@600;700&family=Russo+One&family=Saira:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&family=Syncopate:wght@700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
@@ -10160,6 +10160,257 @@ body.v46-info-mode .v385-globe-viewport canvas:not(#v383MiniRadar){
 
 #btnV49Space3D.on{
  border-color:#fde047!important;
+}
+
+/* === VER 50.0 EDITION SUPREME : 1 SEUL SOLEIL/LUNE PBR TEMPS REEL + SATELLITES VITESSE REELLE + GYRO-BOUSSOLE DYNAMIQUE 3D + SUPER TO-DO PRO & BOUTONS LUXE === */
+#v50GyroCompass{
+ position:absolute!important;
+ top:34px!important;
+ left:8px!important;
+ z-index:55!important;
+ width:176px!important;
+ padding:7px 9px!important;
+ border-radius:14px!important;
+ background:
+  radial-gradient(85% 65% at 15% 10%,rgba(56,189,248,.16),transparent 65%),
+  linear-gradient(166deg,rgba(4,10,26,.95),rgba(2,5,14,.98))!important;
+ border:1.25px solid rgba(56,189,248,.52)!important;
+ border-top:1.4px solid rgba(224,242,254,.44)!important;
+ border-bottom:2.4px solid #01040c!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px rgba(0,0,0,.78),0 0 18px rgba(56,189,248,.16)!important;
+ color:#f8fafc!important;
+ font-family:"Plus Jakarta Sans",-apple-system,sans-serif!important;
+ display:flex!important;
+ align-items:center!important;
+ gap:8px!important;
+ box-sizing:border-box!important;
+ transition:opacity .18s,transform .16s,border-color .15s!important;
+}
+#v50GyroCompass:hover{
+ border-color:#00f5a0!important;
+}
+#v50GyroCompass.min{
+ width:auto!important;
+ padding:4px 8px!important;
+}
+#v50GyroCompass.min .v50-gy-body{
+ display:none!important;
+}
+#v50GyroCv{
+ width:62px!important;
+ height:62px!important;
+ flex:0 0 62px!important;
+ border-radius:50%!important;
+ cursor:pointer!important;
+ display:block!important;
+ box-shadow:0 0 0 1.2px rgba(125,211,252,.35),0 4px 12px rgba(0,0,0,.75)!important;
+}
+.v50-gy-info{
+ display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;
+}
+.v50-gy-hd{
+ display:flex;align-items:center;justify-content:space-between;gap:4px;
+}
+.v50-gy-hd b{
+ font:900 10.2px "Space Grotesk",ui-monospace,monospace;
+ color:#00f5a0;letter-spacing:.2px;white-space:nowrap;
+}
+.v50-gy-sub{
+ font:800 8.2px ui-monospace,SFMono-Regular,Consolas,monospace;
+ color:#bae6fd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.v50-gy-coord{
+ font:700 7.8px ui-monospace,SFMono-Regular,Consolas,monospace;
+ color:#94a3b8;white-space:nowrap;
+}
+.v50-gy-minbtn{
+ cursor:pointer;width:16px;height:16px;padding:0;border-radius:5px;
+ background:rgba(15,28,58,.9);border:1px solid rgba(125,211,252,.38);
+ color:#cbd5e1;font:900 10px sans-serif;line-height:1;
+ display:inline-flex;align-items:center;justify-content:center;
+}
+.v50-gy-minbtn:hover{border-color:#fde047;color:#fde047}
+
+#v26TodoPanel{
+ border-radius:18px!important;
+ padding:14px 16px!important;
+ border:1.4px solid rgba(56,189,248,.48)!important;
+ border-top:1.6px solid rgba(224,242,254,.44)!important;
+ border-bottom:3.2px solid #01040c!important;
+ background:
+  radial-gradient(80% 50% at 8% 0%,rgba(0,245,160,.10),transparent 55%),
+  radial-gradient(70% 50% at 92% 0%,rgba(56,189,248,.13),transparent 55%),
+  linear-gradient(168deg,rgba(7,15,34,.97) 0%,rgba(3,8,20,.99) 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 36px rgba(0,0,0,.68),0 0 26px rgba(56,189,248,.12)!important;
+}
+
+#v50TodoProBar{
+ display:flex;flex-direction:column;gap:8px;
+ padding:10px 12px;margin:6px 0 10px 0;border-radius:13px;
+ background:rgba(3,8,22,.82);
+ border:1px solid rgba(125,211,252,.30);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+}
+.v50-td-top{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.v50-td-kpis{
+ display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+}
+.v50-td-pill{
+ display:inline-flex;align-items:center;gap:4px;
+ padding:3px 9px;border-radius:999px;
+ background:rgba(15,28,58,.9);border:1px solid rgba(125,211,252,.34);
+ font:800 10px ui-monospace,SFMono-Regular,Consolas,monospace;color:#bae6fd;
+}
+.v50-td-pill b{color:#ffffff}
+.v50-td-pill.ok{border-color:rgba(0,245,160,.52);color:#a7f3d0;background:rgba(16,185,129,.16)}
+.v50-td-pill.warn{border-color:rgba(251,191,36,.55);color:#fef08a;background:rgba(245,158,11,.15)}
+
+.v50-td-prog-track{
+ width:100%;height:7px;border-radius:999px;overflow:hidden;
+ background:rgba(15,23,42,.95);border:1px solid rgba(125,211,252,.22);
+}
+.v50-td-prog-fill{
+ height:100%;border-radius:999px;width:0%;
+ background:linear-gradient(90deg,#00f5a0,#38bdf8,#fde047);
+ box-shadow:0 0 12px rgba(0,245,160,.55);
+ transition:width .3s ease;
+}
+.v50-td-actions{
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+}
+.v50-td-grp{
+ display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+}
+.v50-td-btn{
+ cursor:pointer!important;
+ height:28px!important;
+ padding:0 11px!important;
+ border-radius:9px!important;
+ font:800 10.4px "Plus Jakarta Sans",-apple-system,sans-serif!important;
+ color:#e0f2fe!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ background-image:
+  linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.02) 50%,rgba(0,0,0,.18) 100%),
+  linear-gradient(180deg,#173062 0%,#08152e 100%)!important;
+ border:1px solid rgba(125,211,252,.44)!important;
+ border-top:1px solid rgba(255,255,255,.42)!important;
+ border-bottom:2px solid #01040c!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 3px 8px rgba(0,0,0,.48)!important;
+ transition:border-color .14s,box-shadow .15s,filter .14s,transform .1s!important;
+}
+.v50-td-btn:hover{
+ border-color:#00f5a0!important;color:#ffffff!important;filter:brightness(1.12)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.46),0 0 14px rgba(0,245,160,.36)!important;
+ transform:translateY(-1px)!important;
+}
+.v50-td-btn.on{
+ background-image:
+  linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 52%),
+  linear-gradient(135deg,#00f5a0 0%,#0ea5e9 100%)!important;
+ color:#021611!important;border-color:#a7f3d0!important;font-weight:900!important;
+}
+.v50-td-btn.gold{
+ border-color:rgba(251,191,36,.6)!important;color:#fef08a!important;
+}
+
+#v26TodoPanel input[type="text"],
+#v26TodoPanel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+#v26TodoPanel select{
+ height:34px!important;
+ min-height:34px!important;
+ padding:0 12px!important;
+ border-radius:10px!important;
+ font-size:12px!important;
+ font-weight:700!important;
+ background:rgba(3,8,22,.94)!important;
+ border:1.25px solid rgba(125,211,252,.44)!important;
+ color:#ffffff!important;
+ box-shadow:inset 0 2px 6px rgba(0,0,0,.45)!important;
+}
+#v26TodoPanel input:focus,
+#v26TodoPanel select:focus{
+ border-color:#00f5a0!important;
+ box-shadow:0 0 0 2.5px rgba(0,245,160,.22)!important;
+}
+#v26TodoPanel button:not(.v50-td-btn):not(.v38-sc-btn){
+ min-height:30px!important;
+ padding:4px 11px!important;
+ border-radius:9px!important;
+ font-size:10.8px!important;
+ font-weight:800!important;
+}
+#v26TodoPanel .v26-todo-item,
+#v26TodoPanel [class*="todo-item"],
+#v26TodoPanel li{
+ padding:10px 12px!important;
+ margin-bottom:6px!important;
+ border-radius:12px!important;
+ background:linear-gradient(166deg,rgba(14,28,58,.92),rgba(6,13,30,.97))!important;
+ border:1.15px solid rgba(125,211,252,.28)!important;
+ border-left:3.5px solid #38bdf8!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 12px rgba(0,0,0,.44)!important;
+ font-size:12.4px!important;
+ line-height:1.4!important;
+ transition:transform .12s,border-color .14s,box-shadow .14s!important;
+}
+#v26TodoPanel .v26-todo-item:hover,
+#v26TodoPanel [class*="todo-item"]:hover,
+#v26TodoPanel li:hover{
+ transform:translateX(2px)!important;
+ border-color:rgba(0,245,160,.62)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 6px 18px rgba(0,0,0,.58),0 0 14px rgba(0,245,160,.16)!important;
+}
+#v26TodoPanel input[type="checkbox"]{
+ width:19px!important;
+ height:19px!important;
+ accent-color:#00f5a0!important;
+ cursor:pointer!important;
+}
+[data-v50-td-hide="1"]{display:none!important}
+
+.v50-task-focus{
+ cursor:pointer!important;
+ height:24px!important;min-height:24px!important;
+ padding:0 8px!important;border-radius:7px!important;
+ font:800 9.4px "Plus Jakarta Sans",sans-serif!important;
+ color:#a7f3d0!important;
+ background:rgba(16,185,129,.18)!important;
+ border:1px solid rgba(0,245,160,.52)!important;
+ margin-left:6px!important;
+}
+.v50-task-focus:hover{
+ background:linear-gradient(135deg,#00f5a0,#0ea5e9)!important;
+ color:#021611!important;
+}
+
+.v41-mbtn,
+#v34BtnGroupsDock button,
+#v38ViewPopover button,
+.v431-slot-auto,
+.v43-cty-btn,
+.v42-snd-btn,
+.v39-tab,
+.v39-btn,
+.v44-tab,
+.v44-btn{
+ border-radius:8px!important;
+ letter-spacing:.02em!important;
+}
+.v41-mbtn::after,
+#v34BtnGroupsDock button::after,
+.v50-td-btn::after{
+ content:"";
+ position:absolute;top:0;left:-120%;width:65%;height:100%;
+ background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.28) 50%,transparent 100%);
+ pointer-events:none;
+ transition:left .42s ease;
+}
+.v41-mbtn:hover::after,
+#v34BtnGroupsDock button:hover::after,
+.v50-td-btn:hover::after{
+ left:140%;
 }
 </style>
 </head>
@@ -50928,6 +51179,479 @@ setTimeout(function(){
  v49FixStretchedRightInfoCards();
  v49MountSpaceOverlay();
 },4500);
+
+/* === VER 50.0 EDITION SUPREME : 1 SEUL SOLEIL/LUNE PBR TEMPS REEL + SATELLITES VITESSE REELLE + GYRO-BOUSSOLE DYNAMIQUE 3D + SUPER TO-DO PRO & BOUTONS LUXE === */
+var _v50={
+ home:{name:"Brives-Charensac",lat:45.046,lon:3.926},
+ cam:{lat:45.046,lon:3.926},
+ gyroMin:false,
+ gyroCurDeg:0,
+ gyroRaf:0,
+ todoFilter:"all",
+ starRaf:0,
+ nativeHooked:false,
+ liveIss:null,
+ liveIssTs:0
+};
+
+(function(){
+ try{_v50.gyroMin=(localStorage.getItem("v50_gyro_min")==="1")}catch(e){}
+})();
+
+function v50KillDuplicatesAndKeepStarfield(){
+ if(typeof _v49!=="undefined"&&_v49.raf){
+  cancelAnimationFrame(_v49.raf);
+  _v49.raf=0;
+ }
+ if(typeof _v49RenderSpaceFrame==="function"){
+  _v49RenderSpaceFrame=function(){};
+ }
+ if(typeof v47DrawUltraHDSun==="function")v47DrawUltraHDSun=function(){};
+ if(typeof v47DrawUltraHDMoon==="function")v47DrawUltraHDMoon=function(){};
+
+ var cv=$id("v49SpaceOverlayCv");
+ if(cv){
+  var ctx=cv.getContext("2d");
+  if(ctx)ctx.clearRect(0,0,cv.width,cv.height);
+ }
+ var bs=$id("btnV49Space3D");
+ if(bs){
+  bs.title="Activer / D\u00e9sactiver le rendu PBR 3D Haute Qualit\u00e9 sur le Soleil, la Lune et les Satellites en temps r\u00e9el";
+ }
+}
+
+function _v50ParseLiveCamFromText(s){
+ var m=s.match(/(\d+(?:\.\d+)?)\u00b0\s*([NS])[\s,\u00b7]+(\d+(?:\.\d+)?)\u00b0\s*([EOW])/i);
+ if(!m)return;
+ var la=parseFloat(m[1])*(m[2].toUpperCase()==="S"?-1:1);
+ var lo=parseFloat(m[3])*((m[4].toUpperCase()==="W"||m[4].toUpperCase()==="O")?-1:1);
+ if(!isNaN(la)&&!isNaN(lo)){
+  _v50.cam.lat=la;_v50.cam.lon=lo;
+ }
+}
+
+function v50AttachSingleRealTimePbrRenderer(){
+ var left=document.querySelector(".v251-left-col");
+ if(!left)return;
+ var globeCv=null,bestA=0;
+ left.querySelectorAll("canvas").forEach(function(cv){
+  if(cv.id==="v383MiniRadar"||cv.id==="v49SpaceOverlayCv"||cv.id==="v50GyroCv"||cv.classList.contains("v38-fx-canvas")||cv.closest("[data-v382-route-host]"))return;
+  var a=(cv.clientWidth||cv.width)*(cv.clientHeight||cv.height);
+  if(a>bestA&&a>40000){bestA=a;globeCv=cv}
+ });
+ if(!globeCv||globeCv._v50Hooked)return;
+ var ctx=globeCv.getContext("2d");
+ if(!ctx)return;
+ globeCv._v50Hooked=true;_v50.nativeHooked=true;
+
+ var realSun=(typeof v48DrawAAASun==="function")?v48DrawAAASun:null;
+ var realMoon=(typeof v48DrawAAAMoon==="function")?v48DrawAAAMoon:null;
+ var realSat=(typeof v48DrawAAASatellite==="function")?v48DrawAAASatellite:null;
+ v48DrawAAASun=function(){};
+ v48DrawAAAMoon=function(){};
+ v48DrawAAASatellite=function(){};
+
+ if(typeof v48OpenAstroStudio==="function"&&!v48OpenAstroStudio._v50){
+  var _v48OrigSt50=v48OpenAstroStudio;
+  v48OpenAstroStudio=function(show){
+   if(realSun)v48DrawAAASun=realSun;
+   if(realMoon)v48DrawAAAMoon=realMoon;
+   if(realSat)v48DrawAAASatellite=realSat;
+   var r=_v48OrigSt50.apply(this,arguments);
+   if(!show){
+    v48DrawAAASun=function(){};v48DrawAAAMoon=function(){};v48DrawAAASatellite=function(){};
+   }
+   return r;
+  };
+  v48OpenAstroStudio._v50=true;
+ }
+
+ var origArc=ctx.arc.bind(ctx);
+ var origFill=ctx.fill.bind(ctx);
+ var origFillRect=ctx.fillRect.bind(ctx);
+ var origClear=ctx.clearRect.bind(ctx);
+ var origFillText=ctx.fillText.bind(ctx);
+
+ var circles=[],pending=null,inV50=false;
+ var eph=(typeof _v47AstroEphemeris==="function")?_v47AstroEphemeris(new Date()):{elong:22,illum:4};
+ var ephTs=Date.now();
+
+ function toAbs(x,y){
+  try{var m=ctx.getTransform();return{x:m.a*x+m.c*y+m.e,y:m.b*x+m.d*y+m.f,sc:Math.hypot(m.a,m.b)||1}}
+  catch(e){return{x:x,y:y,sc:1}}
+ }
+
+ ctx.clearRect=function(){
+  if(!inV50){circles=[];pending=null}
+  return origClear.apply(this,arguments);
+ };
+ ctx.fillRect=function(x,y,w,h){
+  if(!inV50&&w>=globeCv.width*0.42&&h>=globeCv.height*0.42){circles=[];pending=null}
+  return origFillRect.apply(this,arguments);
+ };
+ ctx.arc=function(x,y,r,sa,ea){
+  if(!inV50){
+   var p=toAbs(x,y),rr=r*p.sc;
+   var maxR=Math.min(72*(window.devicePixelRatio||1),globeCv.height*0.20);
+   if(rr>=2.2&&rr<=maxR&&Math.abs((ea||0)-(sa||0))>5.2){
+    pending={x:p.x,y:p.y,r:rr};
+   }
+  }
+  return origArc.apply(this,arguments);
+ };
+ ctx.fill=function(){
+  if(!inV50&&pending){
+   circles.push(pending);
+   if(circles.length>70)circles.shift();
+   pending=null;
+  }
+  return origFill.apply(this,arguments);
+ };
+
+ ctx.fillText=function(text,x,y){
+  var s=String(text||"");
+  if(!inV50&&s.length>0&&s.length<75){
+   if(s.indexOf("\u00b0")>-1)_v50ParseLiveCamFromText(s);
+
+   var pbrEnabled=(typeof _v49==="undefined"||_v49.spaceOn!==false);
+   if(pbrEnabled){
+    var isSun=/SOLEIL/i.test(s)&&!/Viser/i.test(s);
+    var isMoon=/LUNE/i.test(s)&&!/Viser/i.test(s);
+    var isSat=/\b(ISS|Sentinel|Tiangong|Hubble|NOAA)\b/i.test(s);
+
+    if(isSun||isMoon||isSat){
+     var lp=toAbs(x,y);
+     var dpr=Math.min(window.devicePixelRatio||1,2);
+     var best=null,bestD=999999;
+     var maxD=isSat?85*dpr:140*dpr;
+     for(var i=circles.length-1;i>=0;i--){
+      var c=circles[i];
+      var d=Math.hypot(c.x-lp.x,c.y-lp.y);
+      if((isSun||isMoon)&&c.r<6*dpr)continue;
+      if(isSat&&c.r>24*dpr)continue;
+      if(d<bestD&&d<maxD){bestD=d;best=c}
+     }
+     var tx=best?best.x:(lp.x-(isSat?14*dpr:0));
+     var ty=best?best.y:(lp.y-(isSat?14*dpr:22*dpr));
+     var tr=best?best.r:(isSun?20*dpr:15*dpr);
+
+     if(Date.now()-ephTs>60000&&typeof _v47AstroEphemeris==="function"){eph=_v47AstroEphemeris(new Date());ephTs=Date.now()}
+     inV50=true;
+     try{
+      var nowS=performance.now()/1000;
+      if(isSun&&realSun){
+       ctx.save();ctx.setTransform(1,0,0,1,0,0);
+       ctx.fillStyle="#030816";ctx.beginPath();ctx.arc(tx,ty,Math.max(tr*1.08,16*dpr),0,6.2832);ctx.fill();
+       ctx.restore();
+       realSun(ctx,tx,ty,Math.max(18*dpr,tr*1.18),nowS,false);
+      }else if(isMoon&&realMoon){
+       ctx.save();ctx.setTransform(1,0,0,1,0,0);
+       ctx.fillStyle="#030816";ctx.beginPath();ctx.arc(tx,ty,Math.max(tr*1.12,14*dpr),0,6.2832);ctx.fill();
+       ctx.restore();
+       realMoon(ctx,tx,ty,Math.max(15*dpr,tr*1.18),eph,false);
+      }else if(isSat&&realSat){
+       realSat(ctx,tx,ty,dpr*0.92,nowS,/ISS/i.test(s),false);
+      }
+     }finally{
+      inV50=false;
+     }
+    }
+   }
+  }
+  return origFillText.apply(this,arguments);
+ };
+}
+
+function _v50BearingAndDist(lat1,lon1,lat2,lon2){
+ var rad=Math.PI/180;
+ var p1=lat1*rad,p2=lat2*rad,dp=(lat2-lat1)*rad,dl=(lon2-lon1)*rad;
+ var a=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);
+ var dist=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(Math.max(0,1-a)));
+ var y=Math.sin(dl)*Math.cos(p2);
+ var x=Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl);
+ var brg=((Math.atan2(y,x)/rad)+360)%360;
+ return{brg:brg,dist:Math.round(dist)};
+}
+
+function _v50CardDir(deg){
+ var d=["N","NE","E","SE","S","SO","O","NO"];
+ return d[Math.round((((deg%360)+360)%360)/45)%8];
+}
+
+function v50MountDynamicGyroCompass(){
+ var left=document.querySelector(".v251-left-col");
+ if(!left)return;
+ var vp=left.querySelector(".v385-globe-viewport");
+ if(!vp)return;
+
+ if(typeof v49RemoveUselessCompass==="function")v49RemoveUselessCompass();
+
+ var box=$id("v50GyroCompass");
+ if(!box){
+  box=document.createElement("div");box.id="v50GyroCompass";
+  box.className=_v50.gyroMin?"min":"";
+  box.innerHTML=
+   '<canvas id="v50GyroCv" width="124" height="124" title="Gyro-Boussole Dynamique 3D (clic = recentrer sur Brives-Charensac, France)"></canvas>'+
+   '<div class="v50-gy-body v50-gy-info">'+
+    '<div class="v50-gy-hd"><b id="v50GyBrg">000\u00b0 N</b><button type="button" class="v50-gy-minbtn" id="v50GyMin" title="R\u00e9duire / Agrandir la Gyro-Boussole">\u2212</button></div>'+
+    '<div class="v50-gy-sub" id="v50GyDist">Base : Brives (0 km)</div>'+
+    '<div class="v50-gy-coord" id="v50GyPos">45.0\u00b0N \u00b7 3.9\u00b0E</div>'+
+   '</div>';
+  vp.appendChild(box);
+
+  $id("v50GyMin").onclick=function(e){
+   e.stopPropagation();
+   _v50.gyroMin=!_v50.gyroMin;
+   try{localStorage.setItem("v50_gyro_min",_v50.gyroMin?"1":"0")}catch(ex){}
+   box.classList.toggle("min",_v50.gyroMin);
+   $id("v50GyMin").textContent=_v50.gyroMin?"+":"\u2212";
+  };
+  $id("v50GyroCv").onclick=function(e){
+   e.stopPropagation();
+   if(_v50.gyroMin){
+    _v50.gyroMin=false;box.classList.remove("min");$id("v50GyMin").textContent="\u2212";
+    return;
+   }
+   if(typeof _v27Beep==="function")_v27Beep(800,1460);
+   if(typeof v291FlyMax==="function"){
+    v291FlyMax(_v50.home.lat,_v50.home.lon,_v50.home.name,"Base France",4);
+   }else if(typeof gLat==="number"&&typeof gLon==="number"){
+    gLat=_v50.home.lat;gLon=_v50.home.lon;
+   }
+   toast("\ud83e\udded Recentrage sur ta Base : Brives-Charensac (Nord 000\u00b0)");
+  };
+ }
+
+ if(!vp._v50DragBound){
+  vp._v50DragBound=true;
+  var dragging=false,lx=0,ly=0;
+  vp.addEventListener("pointerdown",function(e){
+   if(!e.target||e.target.tagName!=="CANVAS"||e.target.id==="v50GyroCv"||e.target.id==="v383MiniRadar")return;
+   dragging=true;lx=e.clientX;ly=e.clientY;
+  },true);
+  window.addEventListener("pointermove",function(e){
+   if(!dragging)return;
+   var dx=e.clientX-lx,dy=e.clientY-ly;
+   lx=e.clientX;ly=e.clientY;
+   _v50.cam.lon=(((_v50.cam.lon-dx*0.32+540)%360)-180);
+   _v50.cam.lat=Math.max(-85,Math.min(85,_v50.cam.lat+dy*0.26));
+  },true);
+  window.addEventListener("pointerup",function(){dragging=false},true);
+ }
+
+ cancelAnimationFrame(_v50.gyroRaf);
+ function drawGyro(){
+  _v50.gyroRaf=requestAnimationFrame(drawGyro);
+  if(document.hidden)return;
+  var cv=$id("v50GyroCv");if(!cv)return;
+
+  if(typeof gLat==="number"&&typeof gLon==="number"&&!isNaN(gLat)&&!isNaN(gLon)){
+   _v50.cam.lat=gLat;_v50.cam.lon=gLon;
+  }
+
+  var bd=_v50BearingAndDist(_v50.home.lat,_v50.home.lon,_v50.cam.lat,_v50.cam.lon);
+  var targetDeg=(bd.dist<25)?0:bd.brg;
+  var diff=((targetDeg-_v50.gyroCurDeg+540)%360)-180;
+  _v50.gyroCurDeg=((_v50.gyroCurDeg+diff*0.14)+360)%360;
+
+  var ctx=cv.getContext("2d");
+  var W=124,H=124,cx=62,cy=62,R=56;
+  ctx.clearRect(0,0,W,H);
+
+  var bg=ctx.createRadialGradient(cx-12,cy-12,6,cx,cy,R);
+  bg.addColorStop(0,"#142a56");bg.addColorStop(0.68,"#071228");bg.addColorStop(1,"#020612");
+  ctx.fillStyle=bg;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.fill();
+
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-_v50.gyroCurDeg*Math.PI/180);
+  for(var t=0;t<36;t++){
+   var a=(t*10-90)*Math.PI/180;
+   var maj=(t%9===0),mid=(t%3===0);
+   var r1=R-(maj?12:(mid?8:5)),r2=R-2;
+   ctx.strokeStyle=maj?"#38bdf8":"rgba(148,163,184,0.45)";
+   ctx.lineWidth=maj?2.2:1;
+   ctx.beginPath();ctx.moveTo(Math.cos(a)*r1,Math.sin(a)*r1);ctx.lineTo(Math.cos(a)*r2,Math.sin(a)*r2);ctx.stroke();
+  }
+  [["N",-Math.PI/2,"#fb7185"],["E",0,"#e2e8f0"],["S",Math.PI/2,"#e2e8f0"],["O",Math.PI,"#e2e8f0"]].forEach(function(p){
+   ctx.fillStyle=p[2];ctx.font="900 13px 'Space Grotesk',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillText(p[0],Math.cos(p[1])*(R-21),Math.sin(p[1])*(R-21));
+  });
+
+  if(typeof _v44AstroPositions==="function"){
+   var ast=_v44AstroPositions(new Date());
+   var sBrg=_v50BearingAndDist(_v50.cam.lat,_v50.cam.lon,ast.sunLat,ast.sunLon).brg;
+   var mBrg=_v50BearingAndDist(_v50.cam.lat,_v50.cam.lon,ast.moonLat,ast.moonLon).brg;
+   var sa=(sBrg-90)*Math.PI/180,ma=(mBrg-90)*Math.PI/180;
+   ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(Math.cos(sa)*(R-5),Math.sin(sa)*(R-5),4.2,0,6.2832);ctx.fill();
+   ctx.fillStyle="#c4b5fd";ctx.beginPath();ctx.arc(Math.cos(ma)*(R-5),Math.sin(ma)*(R-5),3.4,0,6.2832);ctx.fill();
+  }
+  ctx.restore();
+
+  var pitchY=Math.max(-14,Math.min(14,(_v50.cam.lat/90)*14));
+  ctx.strokeStyle="rgba(0,245,160,0.45)";ctx.lineWidth=1.4;
+  ctx.beginPath();ctx.moveTo(cx-16,cy+pitchY);ctx.lineTo(cx+16,cy+pitchY);ctx.stroke();
+
+  ctx.fillStyle="#00f5a0";
+  ctx.beginPath();ctx.moveTo(cx,cy-24);ctx.lineTo(cx-7,cy+4);ctx.lineTo(cx,cy-2);ctx.lineTo(cx+7,cy+4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(148,163,184,0.65)";
+  ctx.beginPath();ctx.moveTo(cx,cy+22);ctx.lineTo(cx-5,cy+4);ctx.lineTo(cx+5,cy+4);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(cx,cy,3.5,0,6.2832);ctx.fill();
+
+  ctx.strokeStyle="rgba(125,211,252,0.55)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.stroke();
+
+  var bEl=$id("v50GyBrg"),dEl=$id("v50GyDist"),pEl=$id("v50GyPos");
+  if(bEl)bEl.textContent=String(Math.round(_v50.gyroCurDeg)).padStart(3,"0")+"\u00b0 "+_v50CardDir(_v50.gyroCurDeg);
+  if(dEl)dEl.textContent=(bd.dist<25)?"Base : Brives (0 km)":("Cap France \u00b7 "+bd.dist.toLocaleString("fr-FR")+" km");
+  if(pEl){
+   var laS=Math.abs(_v50.cam.lat).toFixed(1)+"\u00b0"+(_v50.cam.lat>=0?"N":"S");
+   var loS=Math.abs(_v50.cam.lon).toFixed(1)+"\u00b0"+(_v50.cam.lon>=0?"E":"O");
+   pEl.textContent=laS+" \u00b7 "+loS;
+  }
+ }
+ drawGyro();
+}
+
+function v50AddQuickTemplateTask(label){
+ var panel=$id("v26TodoPanel");if(!panel)return;
+ var inp=panel.querySelector('input[type="text"], input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="date"])');
+ if(!inp){toast("\u2139\ufe0f Champ d'ajout introuvable dans la To-Do");return}
+ inp.value=label;
+ inp.dispatchEvent(new Event("input",{bubbles:true}));
+ var addBtn=null;
+ panel.querySelectorAll("button").forEach(function(b){
+  if(addBtn||b.closest("#v50TodoProBar"))return;
+  var t=(b.textContent||"").trim();
+  if(/ajouter|^\+$/i.test(t))addBtn=b;
+ });
+ if(addBtn){
+  addBtn.click();
+ }else{
+  inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",code:"Enter",bubbles:true}));
+ }
+ if(typeof _v27Beep==="function")_v27Beep(820,1500);
+ toast("\u2705 Mission ajout\u00e9e : "+label);
+ setTimeout(v50SyncTodoProStats,180);
+}
+
+function v50SyncTodoProStats(){
+ var panel=$id("v26TodoPanel");if(!panel)return;
+ var items=Array.prototype.slice.call(panel.querySelectorAll(".v26-todo-item, [class*='todo-item'], li")).filter(function(el){
+  return !el.closest("#v50TodoProBar") && !!el.querySelector('input[type="checkbox"]');
+ });
+
+ var total=items.length,done=0;
+ items.forEach(function(it){
+  var cb=it.querySelector('input[type="checkbox"]');
+  var isDone=!!(cb&&cb.checked);
+  if(isDone)done++;
+  var hide=(_v50.todoFilter==="todo"&&isDone)||(_v50.todoFilter==="done"&&!isDone);
+  if(hide)it.setAttribute("data-v50-td-hide","1");
+  else it.removeAttribute("data-v50-td-hide");
+
+  if(!it.querySelector(".v50-task-focus")){
+   var bf=document.createElement("button");bf.type="button";bf.className="v50-task-focus";
+   bf.textContent="\u25b6 Focus";
+   bf.title="Lancer la musique Deep Work (Binaural Beta 16Hz) sur cette mission";
+   bf.onclick=function(e){
+    e.stopPropagation();
+    if(typeof v45StartFocusAudio==="function"){
+     v45StartFocusAudio("beta");
+     toast("\ud83c\udfa7 Deep Work lanc\u00e9 sur cette mission !");
+    }
+   };
+   it.appendChild(bf);
+  }
+ });
+
+ var left=total-done;
+ var pct=total?Math.round((done/total)*100):0;
+ var kTot=$id("v50TdTot"),kLeft=$id("v50TdLeft"),kDone=$id("v50TdDone"),pFill=$id("v50TdFill");
+ if(kTot)kTot.textContent=String(total);
+ if(kLeft)kLeft.textContent=String(left);
+ if(kDone)kDone.textContent=done+" ("+pct+"%)";
+ if(pFill)pFill.style.width=pct+"%";
+}
+
+function v50UpgradeTodoListPro(){
+ var panel=$id("v26TodoPanel");
+ if(!panel)return;
+ if(!$id("v50TodoProBar")){
+  var bar=document.createElement("div");bar.id="v50TodoProBar";
+  bar.innerHTML=
+   '<div class="v50-td-top">'+
+    '<div class="v50-td-kpis">'+
+     '<span class="v50-td-pill">\ud83d\udccb TOTAL <b id="v50TdTot">0</b></span>'+
+     '<span class="v50-td-pill warn">\u23f3 EN COURS <b id="v50TdLeft">0</b></span>'+
+     '<span class="v50-td-pill ok">\u2705 TERMIN\u00c9ES <b id="v50TdDone">0 (0%)</b></span>'+
+    '</div>'+
+    '<div class="v50-td-grp">'+
+     '<button type="button" class="v50-td-btn on" data-v50-f="all">Toutes</button>'+
+     '<button type="button" class="v50-td-btn" data-v50-f="todo">En cours</button>'+
+     '<button type="button" class="v50-td-btn" data-v50-f="done">Termin\u00e9es</button>'+
+    '</div>'+
+   '</div>'+
+   '<div class="v50-td-prog-track"><div class="v50-td-prog-fill" id="v50TdFill"></div></div>'+
+   '<div class="v50-td-actions">'+
+    '<span style="font:800 9px \'Space Grotesk\',sans-serif;color:#93c5fd;letter-spacing:.4px">\u26a1 AJOUT RAPIDE :</span>'+
+    '<div class="v50-td-grp">'+
+     '<button type="button" class="v50-td-btn gold" data-v50-tpl="R\u00e9vision AIS : R\u00e9seaux, VLAN &amp; Firewall (45 min)">+ R\u00e9vision AIS</button>'+
+     '<button type="button" class="v50-td-btn gold" data-v50-tpl="Veille CERT-FR / CISA KEV &amp; Backup">+ Veille S\u00e9cu</button>'+
+     '<button type="button" class="v50-td-btn gold" data-v50-tpl="Lab Cloud / Linux / Docker (30 min)">+ Lab Cloud</button>'+
+    '</div>'+
+   '</div>';
+
+  var hd=panel.firstElementChild;
+  if(hd&&hd.nextSibling)panel.insertBefore(bar,hd.nextSibling);
+  else panel.insertBefore(bar,panel.firstChild);
+
+  bar.addEventListener("click",function(e){
+   var fb=e.target&&e.target.closest?e.target.closest("[data-v50-f]"):null;
+   if(fb){
+    _v50.todoFilter=fb.getAttribute("data-v50-f");
+    bar.querySelectorAll("[data-v50-f]").forEach(function(b){b.classList.toggle("on",b===fb)});
+    v50SyncTodoProStats();return;
+   }
+   var tb=e.target&&e.target.closest?e.target.closest("[data-v50-tpl]"):null;
+   if(tb){v50AddQuickTemplateTask(tb.getAttribute("data-v50-tpl"));return}
+  });
+ }
+
+ if(!panel._v50Obs&&typeof MutationObserver==="function"){
+  panel._v50Obs=true;
+  var tm=0;
+  var mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(v50SyncTodoProStats,140)});
+  mo.observe(panel,{childList:true,subtree:true});
+  panel.addEventListener("change",function(){setTimeout(v50SyncTodoProStats,60)});
+ }
+ v50SyncTodoProStats();
+}
+
+if(typeof v39CollectLiveDiagnostics==="function"&&!v39CollectLiveDiagnostics._v50){
+ var _v49OrigDiag50=v39CollectLiveDiagnostics;
+ v39CollectLiveDiagnostics=function(){
+  var list=_v49OrigDiag50.apply(this,arguments);
+  list.push({
+   lbl:"V50 Supr\u00eame (1 Soleil/Lune PBR Temps R\u00e9el + Satellites R\u00e9els + Gyro-Boussole 3D + To-Do Pro)",
+   ok:(_v50.nativeHooked&&!!$id("v50GyroCompass")&&!!$id("v50TodoProBar")),
+   det:"V50 SUPREME OK"
+  });
+  return list;
+ };
+ v39CollectLiveDiagnostics._v50=true;
+}
+
+setTimeout(function(){
+ v50KillDuplicatesAndKeepStarfield();
+ v50AttachSingleRealTimePbrRenderer();
+ v50MountDynamicGyroCompass();
+ v50UpgradeTodoListPro();
+},2600);
+setTimeout(function(){
+ v50KillDuplicatesAndKeepStarfield();
+ v50AttachSingleRealTimePbrRenderer();
+ v50MountDynamicGyroCompass();
+ v50UpgradeTodoListPro();
+},4800);
 rs();applyState(false);updateClocks();setInterval(updateClocks,1000);updateTierUI();
 selectWorldCity(state.activeCity||FAVORITES[0],true);
 syncAllFavorites();setInterval(syncAllFavorites,600000);
